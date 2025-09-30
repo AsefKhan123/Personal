@@ -1008,7 +1008,7 @@ decay
 risen  
 towel  
 sally  
-or  
+mayor  
 stung  
 speak  
 realm  
