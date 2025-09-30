@@ -1,15 +1,16 @@
 import random as randomizer
 import os as traveler
 
+# Validating the guess
 def checkWord(correct, incorrect, word, tries):
     guess = input("Please guess a letter: ").lower()
     
-    # Validating the guess
+    # The guess was multiple letters or not a letter
     if len(guess) != 1 or not guess.isalpha():
-        print("You need to guess a single letter.")
+        print("You need to guess a single letter. No numbers allowed.")
         return tries
 
-    # Has the letter been guessed before?
+    # The letter was guessed before
     if guess in correct or guess in incorrect:
         print("You already guessed that letter.")
         return tries
