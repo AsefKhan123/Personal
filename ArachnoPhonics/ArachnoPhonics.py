@@ -40,7 +40,7 @@ while playAgain:
     # Win
     if "_" not in progress:
         print("You won!")
-        replay = input("Do you want to play again? Y/N")
+        replay = input("Do you want to play again? Y/N ")
         if replay == "Y":
             cleaner.system("clear")
             tries = 0

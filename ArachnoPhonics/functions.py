@@ -61,8 +61,8 @@ def generateWord():
     file_path = traveler.path.join(base_path, "words.txt")
 
     # Safely opens words.txt
-    with open(file_path, 'r') as f:
-        words = f.read().split()
+    with open(file_path, 'r') as list:
+        words = list.read().split()
 
     word = randomizer.choice(words)
     print('Word = ' + '_' * len(word))
