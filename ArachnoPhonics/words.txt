@@ -1564,3 +1564,7 @@ civil
 geese  
 spoil
 width
+spasm
+relay
+plane
+amuse
