@@ -64,7 +64,7 @@ while playAgain:
     # Lose
     elif tries >= len(lives) - 1:
         print(f"You lost... The word was: {word}")
-        replay = input("Do you want to play again? Y/N")
+        replay = input("Do you want to play again? Y/N ")
         if replay == "Y":
             cleaner.system("clear")
             tries = 0
