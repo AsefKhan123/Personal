@@ -23,7 +23,15 @@ lives = [drawing.spider_0,
 
 playAgain = True
 
-function.introduction()
+name = input("What is your name? ")
+print(f"""
+      _____________________
+      |                   |
+      |  Welcome, {name}  |
+      |                   |
+      _____________________
+    """)
+print("You have to guess the secret word before a spider is drawn.")
 
 # Choose a random word
 word = function.generateWord()

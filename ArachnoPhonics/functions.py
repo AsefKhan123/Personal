@@ -67,15 +67,3 @@ def generateWord():
     word = randomizer.choice(words)
     print('Word = ' + '_' * len(word))
     return word
-
-# Custom intro for the player
-def introduction():
-  name = input("What is your name? ")
-  print(f"""
-      _____________________
-      |                   |
-      |  Welcome, {name}  |
-      |                   |
-      _____________________
-     """)
-  print("You have to guess the secret word before a spider is drawn.")

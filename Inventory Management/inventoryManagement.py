@@ -40,13 +40,13 @@ def displayMenu():
 # User gets to choose
 def userSelection():
 
-    # The program stops running when the variable is False
+# The program stops running when the variable is False
     in_use = True
-    
+                
     choice = input("Which option do you want to pick? Please select a number 1-4. ")
 
     while in_use:
-        # Which option runs?
+    # Which option runs?
         if choice == "1":
             print("You have decided to view the store's inventory.")
             displayInventory()
@@ -56,14 +56,15 @@ def userSelection():
         elif choice == "3":
             print("You have decided to remove a product from the store's inventory.")
             removeProduct()
+        
+        # Exits out of the program
         elif choice == "4":
             print("Thank you for checking on the store's inventory")
-            
-            # Exits out of the program
             break
+
         # To handle random inputs
         else:
-            print("You have not selected a number 1-4.")
+            print("You haven't entered a valid option")
 
 # Display current inventory
 def displayInventory():
