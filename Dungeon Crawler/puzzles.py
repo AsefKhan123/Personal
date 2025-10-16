@@ -6,7 +6,9 @@ def doorGame():
   
   while door != correct_door:
     door = input('The voice informs that you picked the wrong tunnel. Try again ')
-    print("You guessed the right tunnel, You can continue exploring the maze.")
+  
+  # If the door is the correct one
+  print("You guessed the right tunnel, You can continue exploring the maze.")
 
 def passwordGame():
   # Possible passwords
@@ -29,5 +31,5 @@ def passwordGame():
     print("Try again...")
     guess = input("Guess again: ")
 
-print("You guessed the right password!")
-                                                                          
+  print("You guessed the right password!")
+

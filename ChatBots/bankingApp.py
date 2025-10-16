@@ -1,59 +1,49 @@
+# Generate an ID
+import random as generate
+
 # Welcome the user
 print("Hi! Welcome to your banking portal!")
 
 # Get the user's account
 name = input("What is your name? ")
 
-
-
 # Account format
-class Account():
-    def __init__(self, holder, ID, balance, type):
+class Account:
+    def __init__(self, holder, balance, ID, type):
         self.holder = holder
-        self.ID = ID
         self.balance = balance
+        self.ID = generate.randInt(0, 5000)
         self.type = type
 
-    def viewAccount():
-        print("\n--- Account Details ---")
-        print(f"Account Holder: {Account.holder}")
-        print(f"Account ID: {Account.ID}")
-        print(f"Balance: ${Account.balance:.2f}")
-        print("-----------------------")
-    
-    def deposit():
-        print()
-
-    def withdraw():
-        print()
-
-    def createAccount():
-        print()
-
-    def deleteAccount():
-        print("\n **Removing A Product From The Inventory**")
-        print("------------------------------------")
-        Account.viewAccounts()
-        
-        try:
-            id = input("Enter the product ID: ")
-        except ValueError:
-            print("Invalid input. Setting PID to 0.")
-            id = "0"
-
-        to_delete_index = -1
-
-        for i, product in enumerate(accounts):
-            if product["ID"] == id:
-                to_delete_index = i
-
-        if to_delete_index == -1:
-            print("No product with the given ID exists in our inventory.")
+    def deposit(self, deposit):
+        deposit = input("How much do you want to deposit? ")
+        if deposit > 0:
+            balance += deposit
+            print(f"Deposited ${deposit:.2f}.")
         else:
-            removed_account = accounts.pop(to_delete_index)
-            print(f"Account {removed_account['ID']} has been removed.")
+            print("Deposit must be positive.")
 
-        displayMenu()
+    def withdraw(self, withdrawal):
+        withdrawal = input("How much do you want to withdraw? ")
+        if 0 < withdrawal <= self.balance:
+            self.balance -= withdrawal
+            print(f"Withdrew ${withdrawal:.2f}.")
+        elif withdrawal > self.balance:
+            print("Insufficient funds.")
+        else:
+            print("Withdrawal must be positive.")
+
+    def viewAccount(self):
+        print("\n--- Account Details ---")
+        print(f"Account Holder: {self.holder}")
+        print(f"Account ID: {self.ID}")
+        print(f"Balance: ${self.balance:.2f}")
+        print("-----------------------")
+
+accounts = [
+    {'ID': 4327, 'Type': 'Checking', 'Balance': 100.00, 'Holder': Account.holder, 'ID': Account.ID},
+    {'ID': 3915, 'Type': 'Savings', 'Savings': 30000.00, 'Count': Account.holder, 'ID': Account.ID},
+]
 
 # Menu
 def displayMenu():
@@ -99,4 +89,5 @@ def userSelection():
         else:
             print("You have not selected a number 1-4.")
 
-Account.viewAccount()
+displayMenu()
+userSelection()
