@@ -33,3 +33,11 @@ def passwordGame():
 
   print("You guessed the right password!")
 
+def wordPairs():
+  pass
+
+def doorPuzzle():
+  pass
+
+def orderPuzzle():
+  pass

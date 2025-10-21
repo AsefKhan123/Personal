@@ -1,6 +1,12 @@
 # Generate an ID
 import random as generate
 
+# Clears the screen
+import os as screen
+
+# Keeps the screen for a short time
+import time
+
 # Welcome the user
 print("Hi! Welcome to your banking portal!")
 
@@ -56,6 +62,7 @@ def displayMenu():
     print("5. Exit")
     userSelection()
 
+# User selection
 def userSelection():
 
     # The program stops running when the variable is False
@@ -67,27 +74,32 @@ def userSelection():
         # Which option runs?
         if choice == "1":
             print("You have decided to view the account's balance and history.")
+            screen.clear()
             Account.viewAccount()
         elif choice == "2":
             print("You have decided to deposit to the account")
+            screen.clear()
             Account.deposit()
         elif choice == "3":
             print("You have decided to withdraw from the account.")
+            screen.clear()
             Account.withdraw()
         elif choice == "4":
             print("You have decided to create a new account.")
+            screen.clear()
             Account.createAccount()
         elif choice == "5":
             print("You have decided to delete an account.")
+            screen.clear()
             Account.deleteAccount()
         elif choice == "6":
-            print("Thank you for checking on your balance")
+            print("Thank you for checking on your bank accounts.")
             
             # Exits out of the program
             break
         # To handle random inputs
         else:
-            print("You have not selected a number 1-4.")
+            print("You have not selected a number 1-6.")
 
 displayMenu()
 userSelection()
