@@ -1,10 +1,10 @@
 # Maze
 dungeon_maze = [ 
-  "..xxxxxxxxxxxxxxx",
-  "x..x!.xxx!......x",
+  "..xxxxxxxxxx!xxxx",
+  "x..x!.x!x!......x",
   "xx.xx....xx.xxx.x",
   "!.....xx....x!..x",
-  "xxxxxxxxxxxxxxx.e",
+  "xxxx!xxxxx!xxxx.e",
 ]
 
 # Checks if there is a wall around the player

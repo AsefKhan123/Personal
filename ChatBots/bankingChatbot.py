@@ -102,4 +102,3 @@ def userSelection():
             print("You have not selected a number 1-6.")
 
 displayMenu()
-userSelection()

@@ -1590,3 +1590,5 @@ gauge
 plump
 fetid
 holly
+glare
+lather
