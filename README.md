@@ -1,3 +1,3 @@
 # AsefKhan
 
-Just my projects. Nothing more, nothing less.
+Just my Python work. Nothing more, nothing less.
