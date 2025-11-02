@@ -46,6 +46,14 @@ class Account:
         print(f"Balance: ${self.balance:.2f}")
         print("-----------------------")
 
+    def createAccount(self):
+        print("---Creating a new account---")
+        
+        # Prompts for key info about account
+        type = str(input("What kind of account do you want to have? "))
+        amount = float(int("How mch money do you want to deposit in your new account? "))
+        
+
 accounts = [
     {'ID': 4327, 'Type': 'Checking', 'Balance': 100.00, 'Holder': Account.holder, 'ID': Account.ID},
     {'ID': 3915, 'Type': 'Savings', 'Savings': 30000.00, 'Count': Account.holder, 'ID': Account.ID},

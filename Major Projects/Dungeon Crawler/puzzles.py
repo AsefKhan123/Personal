@@ -32,7 +32,7 @@ def passwordGame():
 
   # Checks if the guess is correct
   while guess.lower() != password:
-    screen.clear()
+    screen.system("clear")
     guess = input("Guess again: ")
 
   print("You guessed the right password!")
@@ -71,15 +71,56 @@ def mathGame():
 
     # Checks if the guess is correct
     if guess != ans:
-      screen.clear()
-      guess = input(f"Solve: {a} {op} {b} = ").strip()
+      screen.system("clear")
+      guess = input(f"Solve: ({a} {op} {b}) * {c} = ").strip()
 
     print("You got it right. The voice allows you to move on and continue exploring the maze.")
+    screen.system("clear")
 
 # Palindrome game
 def palindromeGame():
-  pass
+  # Normalize case so the checker doesn't worry about case
+  text = text.upper()
+    
+  # Keep only alphanumeric characters, so no spaces or punctuation
+  cleaned = ''
+  for char in text:
+    if char.isalnum():
+      cleaned += char
+    
+  # Handle edge case of empty string
+  if not cleaned:
+    return False
+    
+  # Compare with reversed string to see if they match both ways
+  if cleaned == cleaned[::-1]:
+    print("This is a palindrome.")
+  else:
+    print("This is not a palindrome.")
 
 # Number guessing game
 def numberGame():
-  pass
+  target = randomizer.randint(1, 100)
+  guess = int(input("Guess here: "))
+
+  # Run while the user hasn't guessed the target
+  while guess != target:
+    try:
+
+      # If the user guessed too high
+      if guess > target:
+        print("Too high. Guess lower.")
+        guess = int(input("Guess here: "))
+      
+      # If the user guessed too low
+      elif guess < target:
+        print("Too low. Guess higher.")
+        guess = int(input("Guess here: "))
+
+    # If the user didn't guess an integer
+    except ValueError:
+      print("You didn't guess a whole number.")
+      guess = int(input("Guess here: "))
+
+  # If the user guessed the right number
+  print("You guessed the right number!")

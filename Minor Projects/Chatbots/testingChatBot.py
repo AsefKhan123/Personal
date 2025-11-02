@@ -21,4 +21,4 @@ elif grade == 7:
 elif grade == 8:
     print("Wonderful! You'll be taking math, science, social studies, and ELA.")
 elif grade in highschool:
-    print("Depending on what you have this year, you have to take Algebra I, US History, Biology, English I and English II.")
+    print("Depending on what classes you chose to take this year, you have to take Algebra I, US History, Biology, English I and English II.")
