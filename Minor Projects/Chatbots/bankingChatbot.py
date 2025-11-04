@@ -79,18 +79,22 @@ def userSelection():
     choice = input("Which option do you want to pick? Please select a number 1-4. ")
 
     while in_use:
+        
         # Which option runs?
         if choice == "1":
             print("You have decided to view the account's balance and history.")
             screen.clear()
+            time.sleep(10)
             Account.viewAccount()
         elif choice == "2":
             print("You have decided to deposit to the account")
             screen.clear()
+            time.sleep(10)
             Account.deposit()
         elif choice == "3":
             print("You have decided to withdraw from the account.")
             screen.clear()
+            time.sleep(10)
             Account.withdraw()
         elif choice == "4":
             print("You have decided to create a new account.")
@@ -99,6 +103,7 @@ def userSelection():
         elif choice == "5":
             print("You have decided to delete an account.")
             screen.clear()
+            time.sleep(10)
             Account.deleteAccount()
         elif choice == "6":
             print("Thank you for checking on your bank accounts.")

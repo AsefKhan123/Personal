@@ -45,7 +45,6 @@ while playAgain:
     print(f"Incorrect Guesses = {incorrect}")
 
     # Win/lose checker
-    # Win
     if "_" not in progress:
         print("You won!")
         replay = input("Do you want to play again? Y/N ")
@@ -61,7 +60,6 @@ while playAgain:
         playAgain = False
         break
 
-    # Lose
     elif tries >= len(lives) - 1:
         print(f"You lost... The word was: {word}")
         replay = input("Do you want to play again? Y/N ")

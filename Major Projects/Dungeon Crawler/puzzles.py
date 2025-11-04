@@ -15,6 +15,7 @@ def doorGame():
 
 # Password game
 def passwordGame():
+  
   # Possible passwords
   possible_password = ["raspberry", "grape", "lime", "mango", "cherry", "watermelon", "coconut", "dragonfruit", "peach", "banana", "papaya", "pineapple"]
 

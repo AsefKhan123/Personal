@@ -12,6 +12,7 @@ inventory = [
   {'ID': 1664, 'Type': 'Suits', 'Price': 250.0, 'Count': 5}
 ] 
 
+# Format new products must have in the system
 class Product():
     def __init__(self, type, price, quantity):
         self.id = random.randint(1000, 5000)
