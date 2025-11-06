@@ -21,6 +21,14 @@ class Account:
         self.ID = generate.randInt(0, 5000)
         self.type = type
 
+    def features(self):
+        return {
+            "ID": self.id, 
+            "Type": self.type, 
+            "Price": self.price, 
+            "Quantity": self.quantity
+            }
+    
     def deposit(self, deposit):
         deposit = input("How much do you want to deposit? ")
         if deposit > 0:
@@ -52,11 +60,18 @@ class Account:
         # Prompts for key info about account
         type = str(input("What kind of account do you want to have? "))
         amount = float(int("How mch money do you want to deposit in your new account? "))
+        holder = str(input("What name should the account be under? "))
+
+        account = Account(holder, amount, type)
+
+        accounts.append(account.features)
+
+        print(f"You have added a {account.type} account with ${account.balance} under the name of {account.holder}")
         
 
 accounts = [
-    {'ID': 4327, 'Type': 'Checking', 'Balance': 100.00, 'Holder': Account.holder, 'ID': Account.ID},
-    {'ID': 3915, 'Type': 'Savings', 'Savings': 30000.00, 'Count': Account.holder, 'ID': Account.ID},
+    {'ID': 4327, 'Type': 'Checking', 'Balance': 100.00, 'Holder': "Asef Khan", 'ID': 2345},
+    {'ID': 3915, 'Type': 'Savings', 'Savings': 30000.00, 'Count': "Afsana Afroze", 'ID': 2354},
 ]
 
 # Menu
@@ -83,26 +98,26 @@ def userSelection():
         # Which option runs?
         if choice == "1":
             print("You have decided to view the account's balance and history.")
-            screen.clear()
+            screen.system("clear")
             time.sleep(10)
             Account.viewAccount()
         elif choice == "2":
             print("You have decided to deposit to the account")
-            screen.clear()
+            screen.system("clear")
             time.sleep(10)
             Account.deposit()
         elif choice == "3":
             print("You have decided to withdraw from the account.")
-            screen.clear()
+            screen.system("clear")
             time.sleep(10)
             Account.withdraw()
         elif choice == "4":
             print("You have decided to create a new account.")
-            screen.clear()
+            screen.system("clear")
             Account.createAccount()
         elif choice == "5":
             print("You have decided to delete an account.")
-            screen.clear()
+            screen.system("clear")
             time.sleep(10)
             Account.deleteAccount()
         elif choice == "6":
