@@ -1,4 +1,4 @@
-library_books = [
+library = [
     {
         "id": "B1",
         "title": "The Lightning Thief",

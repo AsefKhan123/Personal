@@ -1,15 +1,11 @@
-from library_books import library_books
+from library import library
 from datetime import datetime, timedelta
-
-# -------- Level 1 --------
-# TODO: Create a function to view all books that are currently available
-# Output should include book ID, title, and author
 
 # Display ID, author, and title of available books
 def displayAvailableBooks():
     
     # Loops through the library
-    for book in library_books:
+    for book in library:
 
         # If the book is available
         if book["available"] == True:
@@ -17,11 +13,6 @@ def displayAvailableBooks():
             print(f"- Title: {book["title"]}")
             print(f"- Author: {book["author"]}")
             print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
-
-# -------- Level 2 --------
-# TODO: Create a function to search books by author OR genre
-# Search should be case-insensitive
-# Return a list of matching books
 
 # Searches through the library by author/genre
 def search():
@@ -33,8 +24,11 @@ def search():
     # Normalizes the case so it is case-insensitive
     type = type.lower()
 
+    # Stores the number of found books
+    found = 0
+    
     # Goes through the library to return all desired entries
-    for book in library_books:
+    for book in library:
         
         # If the desired attribute has the search term
         if book[type] == query:
@@ -44,24 +38,21 @@ def search():
             print(f"- Due date: {book["due_date"]}")
             print(f"- Checkouts: {book["checkouts"]}")
             print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
-        
-    print("There are no books under your search term. ")
+            
+            # Counts this book
+            found += 1
 
-# -------- Level 3 --------
-# TODO: Create a function to checkout a book by ID
-# If the book is available:
-#   - Mark it unavailable
-#   - Set the due_date to 2 weeks from today
-#   - Increment the checkouts counter
-# If it is not available:
-#   - Print a message saying it's already checked out
+    # If no books are found        
+    if found == 0:
+        print("There are no books under your search term. ")
+search()
 
 # Checks a book out
 def checkoutBook():
     id = str(input("Enter the ID of the book you want to check out: "))
 
     # Checks through the library to match the given ID  
-    for book in library_books:
+    for book in library:
 
         # If the selected ID matches the given ID
         if book["id"] == id:
@@ -82,15 +73,12 @@ def checkoutBook():
     # If the given ID doesn't exist in the library
     print(f"No book with {id} exists in our library.")
 
-# -------- Level 4 --------
-# TODO: Create a function to return a book by ID
-# Set its availability to True and clear the due_date
-
 # Returns a book back
 def returnBook():
     id = str(input("What book are you returning? "))
 
-    for book in library_books:
+    # Goes through the library
+    for book in library:
         if book["id"] == id:
 
             # If the book was checked out
@@ -108,8 +96,6 @@ def returnBook():
     print(f"No book with {id} exists in our library")
 
 returnBook()
-# TODO: Create a function to list all overdue books
-# A book is overdue if its due_date is before today AND it is still checked out
 
 # Shows all the overdue books
 def viewOverdueBooks():
@@ -119,7 +105,7 @@ def viewOverdueBooks():
     print(f" Today's date: {today}")
 
     # Collects overdue books
-    for book in library_books:
+    for book in library:
         if book["due_date"] and not book["available"]:
             dueDate = datetime.strptime(book["due_date"], "%Y-%m-%d").date()
             if dueDate < today:
@@ -150,7 +136,3 @@ def viewOverdueBooks():
 # - Partial title/author search
 # - Save/load catalog to file (CSV or JSON)
 # - Anything else you want to build on top of the system!
-
-if __name__ == "__main__":
-    # You can use this space to test your functions
-    pass

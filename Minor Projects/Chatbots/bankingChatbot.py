@@ -18,9 +18,10 @@ class Account:
     def __init__(self, holder, balance, ID, type):
         self.holder = holder
         self.balance = balance
-        self.ID = generate.randInt(0, 5000)
+        self.ID = ID if ID is not None else generate.randInt(0, 5000)
         self.type = type
 
+    # Returns all the info about an account
     def features(self):
         return {
             "ID": self.id, 
@@ -29,14 +30,16 @@ class Account:
             "Quantity": self.quantity
             }
     
+    # Deposits to an account
     def deposit(self, deposit):
         deposit = input("How much do you want to deposit? ")
         if deposit > 0:
-            balance += deposit
+            self.balance += deposit
             print(f"Deposited ${deposit:.2f}.")
         else:
             print("Deposit must be positive.")
 
+    # Withdraws from an account
     def withdraw(self, withdrawal):
         withdrawal = input("How much do you want to withdraw? ")
         if 0 < withdrawal <= self.balance:
@@ -47,6 +50,7 @@ class Account:
         else:
             print("Withdrawal must be positive.")
 
+    # Views all accounts
     def viewAccount(self):
         print("\n--- Account Details ---")
         print(f"Account Holder: {self.holder}")
@@ -54,25 +58,26 @@ class Account:
         print(f"Balance: ${self.balance:.2f}")
         print("-----------------------")
 
-    def createAccount(self):
-        print("---Creating a new account---")
-        
-        # Prompts for key info about account
-        type = str(input("What kind of account do you want to have? "))
-        amount = float(int("How mch money do you want to deposit in your new account? "))
-        holder = str(input("What name should the account be under? "))
-
-        account = Account(holder, amount, type)
-
-        accounts.append(account.features)
-
-        print(f"You have added a {account.type} account with ${account.balance} under the name of {account.holder}")
-        
-
+# Starter accounts
 accounts = [
     {'ID': 4327, 'Type': 'Checking', 'Balance': 100.00, 'Holder': "Asef Khan", 'ID': 2345},
     {'ID': 3915, 'Type': 'Savings', 'Savings': 30000.00, 'Count': "Afsana Afroze", 'ID': 2354},
 ]
+
+# Creates a new account
+def createAccount():
+    print("---Creating a new account---")
+        
+    # Prompts for key info about account
+    type = str(input("What kind of account do you want to have? "))
+    amount = float(input("How mch money do you want to deposit in your new account? $"))
+    holder = str(input("What name should the account be under? "))
+
+    account = Account(holder, amount, type)
+
+    accounts.append(account.features)
+
+    print(f"You have added a {account.type} account with ${account.balance} under the name of {account.holder}")
 
 # Menu
 def displayMenu():
@@ -114,7 +119,7 @@ def userSelection():
         elif choice == "4":
             print("You have decided to create a new account.")
             screen.system("clear")
-            Account.createAccount()
+            createAccount()
         elif choice == "5":
             print("You have decided to delete an account.")
             screen.system("clear")
