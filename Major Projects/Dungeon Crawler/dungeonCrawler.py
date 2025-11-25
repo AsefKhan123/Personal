@@ -1,5 +1,5 @@
 # Imports the puzzles for the maze
-import puzzles as minigame
+import minigames as minigame
 
 # Imports the movement function
 import movement
