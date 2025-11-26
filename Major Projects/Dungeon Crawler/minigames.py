@@ -133,7 +133,6 @@ def rockPaperScissors():
 	
 	# Randomly picks a choice
 	computer = randomizer.choice(list)
-	print("Win, Lose and Draw will be declared from the computer's POV.")
 	
 	# Asks the user's choice
 	user = input("What move do you play? ")
@@ -170,4 +169,3 @@ def rockPaperScissors():
 	else:
 		return "Invalid choice. Computer auto-wins"
 
-print(rockPaperScissors())
