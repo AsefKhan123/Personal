@@ -58,7 +58,6 @@ while playAgain:
             print("Goodbye!")
             playAgain = False
         playAgain = False
-        break
 
     elif tries >= len(lives) - 1:
         print(f"You lost... The word was: {word}")

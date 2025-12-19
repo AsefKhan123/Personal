@@ -11,12 +11,12 @@ def checkWord(correct, incorrect, word, tries):
         return tries
 
     # The letter was guessed before
-    if guess in correct or guess in incorrect:
+    elif guess in correct or guess in incorrect:
         print("You already guessed that letter.")
         return tries
 
     # The letter is in the word
-    if guess in word:
+    elif guess in word:
         print("The letter is in the word.")
         correct.append(guess)
 
