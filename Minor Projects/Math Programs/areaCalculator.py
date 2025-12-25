@@ -1,5 +1,5 @@
 def calculateArea():
-
+    
     # Asks for the shape
     shape = input("What shape do you want to calculate for? ")
 

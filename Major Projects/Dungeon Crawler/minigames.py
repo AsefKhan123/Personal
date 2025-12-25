@@ -12,6 +12,7 @@ def doorGame():
 			
 	# If the door is the correct one
 	print("You guessed the right tunnel, You can continue exploring the maze.")
+	return True
 
 # Password game
 def passwordGame():
@@ -36,10 +37,7 @@ def passwordGame():
 		guess = input("Guess again: ")
 
 	print("You guessed the right password!")
-
-# Find the word that fits the given words
-def wordPairs():
-	pass
+	return True
 
 # Math game
 def mathGame():
@@ -75,27 +73,7 @@ def mathGame():
 
 	print("You got it right. The voice allows you to move on and continue exploring the maze.")
 	screen.system("clear")
-
-# Palindrome game
-def palindromeGame():
-	# Normalize case so the checker doesn't worry about case
-	text = input("Enter a word: ").upper().upper()
-	
-	# Keep only alphanumeric characters, so no spaces or punctuation
-	cleaned = ''
-	for char in text:
-		if char.isalnum():
-			cleaned += char
-	
-	# Handle edge case of empty string
-	if not cleaned:
-		return False
-	
-	# Compare with reversed string to see if they match both ways
-	if cleaned == cleaned[::-1]:
-		print("This is a palindrome.")
-	else:
-		print("This is not a palindrome.")
+	return True
 
 # Number guessing game
 def numberGame():
@@ -126,6 +104,7 @@ def numberGame():
 
 	# If the user guessed the right number
 	print("You guessed the right number!")
+	return True
 
 # Rock, paper, scissors
 def rockPaperScissors():
@@ -168,4 +147,72 @@ def rockPaperScissors():
 	# If the user's choice was invalid
 	else:
 		return "Invalid choice. Computer auto-wins"
+	return True
 
+def codeGame():
+
+	# How the code is generated
+	digits = list("0123456789")
+	first = randomizer.choice("123456789")
+	digits.remove(first)
+	rest = randomizer.sample(digits, 3)
+	code = first + "".join(rest)
+
+	# Explaining the rules of the game
+	attempts = 10
+	print(f"You have {attempts} attempts to guess the code.")
+	print("Bulls mean you guessed the right number at the right spot.")
+	print("Cows mean you guessed the right number at the wrong spot.")
+	print("Hint: All 4 characters are unique.")
+
+	# Main loop
+	for turn in range(1, attempts + 1):
+		guess = input(f"Attempt {turn}: ")
+
+		# Input validation
+		while not (len(guess) == 4 and guess.isdigit() and len(set(guess)) == 4):
+			print("Invalid guess. Enter 4 unique digits.")
+			guess = input(f"Attempt {turn}: ")
+
+		# Count bulls
+		bulls = 0
+		for i in range(4):
+			if guess[i] == code[i]:
+				bulls += 1
+
+		# Count cows
+		cows = 0
+		for i in range(4):
+			if guess[i] in code:
+				cows += 1
+
+		# Removes bull count so cows count wrong-places only
+		cows -= bulls
+
+		print(f"Bulls: {bulls}. Cows: {cows}.")
+
+		# Win condition
+		if bulls == 4:
+			print(f"You guessed {guess}, which is the right code!")
+			return True
+	
+	# If the player is out of attempts
+	print(f"Sorry, but you failed to guess the right code, which was {code}.")
+
+puzzles = [
+    doorGame,
+    passwordGame,
+    mathGame,
+    numberGame,
+    rockPaperScissors,
+    codeGame
+]
+
+# Keeps original number of puzzles
+totalPuzzles = len(puzzles)
+
+def puzzlePicker():
+	if not puzzles:
+		return None
+	puzzle = randomizer.choice(puzzles)
+	return puzzle
