@@ -12,11 +12,11 @@ dungeon_maze = [
 def check(new_row, new_column):
     if dungeon_maze[new_row - 1][new_column] == "x":
         print("There is a wall above you.")
-    if dungeon_maze[new_row + 1][new_column] == "x":
+    elif dungeon_maze[new_row + 1][new_column] == "x":
         print("There is a wall under you.")
-    if dungeon_maze[new_row][new_column - 1] == "x":
+    elif dungeon_maze[new_row][new_column - 1] == "x":
         print("There is a wall to the left of you.")
-    if dungeon_maze[new_row][new_column + 1] == "x":
+    elif dungeon_maze[new_row][new_column + 1] == "x":
         print("There is a wall to the right of you.")
 
 # How will the player move?
@@ -39,6 +39,7 @@ def move(player_row, player_col, direction):
     elif direction == "right":
         check(new_row, new_column)
         new_column += 1
+    
     # If the user doesn't enter a direction
     else:
         print(f"You cannot move in {direction}. Move up, down, left, or right. ")

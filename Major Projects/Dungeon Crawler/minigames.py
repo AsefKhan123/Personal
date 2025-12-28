@@ -211,6 +211,7 @@ puzzles = [
 # Keeps original number of puzzles
 totalPuzzles = len(puzzles)
 
+# Picks a random puzzle for each puzzle tile
 def puzzlePicker():
 	if not puzzles:
 		return None

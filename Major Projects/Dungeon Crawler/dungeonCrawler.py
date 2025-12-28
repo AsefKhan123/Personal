@@ -32,7 +32,7 @@ while True:
             if requiredKeys - collectedKeys == 1:
                 print("The exit is sealed. The voice informs you that you still need 1 key.")
             else:
-                print(f"The exit is sealed. The voice informs you that you still need {requiredKeys - collectedKeys} key(s).")
+                print(f"The exit is sealed. The voice informs you that you still need {requiredKeys - collectedKeys} keys.")
 
     # Puzzle trigger
     if current_tile == "!":
