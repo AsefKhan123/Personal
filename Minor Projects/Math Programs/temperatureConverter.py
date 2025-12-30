@@ -8,7 +8,7 @@ def convertTemperature():
     targetScale = input("What scale do you want to convert to? ")
     
     # Checks if the user entered valid scales
-    while currentScale.capitalize() not in validScales and targetScale.capitalize() not in validScales:
+    while currentScale.capitalize() not in validScales or targetScale.capitalize() not in validScales:
         print("Invalid scales. Please enter valid scales.")
         currentScale = input("What scale do you want to convert from? ")
         targetScale = input("What scale do you want to convert to? ")
