@@ -2,19 +2,38 @@ def convertTemperature():
 
     # List of valid scales
     validScales = ["Kelvin", "Fahrenheit", "Celsius"]
-
-    # Asks how the temperature should be converted
-    currentScale = input("What scale do you want to convert from? ")
-    targetScale = input("What scale do you want to convert to? ")
     
     # Checks if the user entered valid scales
-    while currentScale.capitalize() not in validScales or targetScale.capitalize() not in validScales:
-        print("Invalid scales. Please enter valid scales.")
+    while True:
+
+        # Asks how the temperature should be converted
         currentScale = input("What scale do you want to convert from? ")
         targetScale = input("What scale do you want to convert to? ")
+
+        # If either scalse isn't in validScales
+        if currentScale.capitalize() not in validScales or targetScale.capitalize() not in validScales:
+            print("Invalid scales. Please enter valid scales.")
         
-    # Asks for the temperature     
-    temperature = float(input("What temperature do you want to convert? "))
+        # If the scales are equal
+        elif currentScale.capitalize() == targetScale.capitalize():
+            print("Both scales are the same. Please pick two different scales.")
+
+        # If both scales are valid for use
+        else:
+            break
+
+    # Asks for the temperature
+    while True:
+        try: 
+            temperature = float(input("What temperature do you want to convert? "))
+        
+        # If the user didn't enter a number
+        except ValueError:
+            print("That isn't a valid temperature.")
+        
+        # If the input is valid
+        else:
+            break
 
     # Performs one of the six possible conversions
     if currentScale == "Celsius" and targetScale == "Fahrenheit":
