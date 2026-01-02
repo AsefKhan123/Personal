@@ -10,11 +10,11 @@ def convertTemperature():
         currentScale = input("What scale do you want to convert from? ")
         targetScale = input("What scale do you want to convert to? ")
 
-        # If either scalse isn't in validScales
+        # If either scalse isn't valid
         if currentScale.capitalize() not in validScales or targetScale.capitalize() not in validScales:
             print("Invalid scales. Please enter valid scales.")
         
-        # If the scales are equal
+        # If the scales are the same
         elif currentScale.capitalize() == targetScale.capitalize():
             print("Both scales are the same. Please pick two different scales.")
 
