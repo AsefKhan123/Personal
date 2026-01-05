@@ -5,19 +5,15 @@ def calculateBMI():
         try:
             weight = float(input("What is your weight in kilograms? "))
             height = float(input("What is your height in meters? "))
-            BMI = weight / (height ** 2)
         
             # If the user provided negative numbers
             if weight < 0 or height < 0:
                 print("You must enter positive numbers. ")
             
-            # If the inputs are valid for use
+            # If the inputs are valid for use, calculate the BMI
             else:
+                BMI = weight / (height ** 2)
                 break
-        
-        # If the user entered 0 as their height    
-        except ZeroDivisionError:
-            print("0 cannot be a valid height.")
             
         # If the user provided non-numeric inputs
         except ValueError:
