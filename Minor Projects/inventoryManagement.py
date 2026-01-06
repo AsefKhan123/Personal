@@ -41,13 +41,10 @@ def displayMenu():
 # User gets to choose
 def userSelection():
 
-# The program stops running when the variable is False
-    in_use = True
-                
     choice = input("Which option do you want to pick? Please select a number 1-4. ")
 
-    while in_use:
-    # Which option runs?
+    # Decides what function is run
+    while True:
         if choice == "1":
             print("You have decided to view the store's inventory.")
             displayInventory()
@@ -81,30 +78,21 @@ def addProduct():
     print("------------------------------------")
     
     # Prompts the user to enter the relevant values for the product
-    type = str(input("Enter a type: "))
-    price = float(input("Enter a price: "))
-    quantity = int(input("Enter a quantity: "))
+    while True:
+        try:
+            type = str(input("Enter a type: "))
+            price = float(input("Enter a price: "))
+            quantity = int(input("Enter a quantity: "))
+        
+        # If the user entered invalid inputs
+        except ValueError:
+            print("Try again")
 
-    # Checks for right value types
-    try:
-        type = str(input("Enter a type: "))
-    except ValueError:
-        print("Try again.")
-        type = str(input("Enter a type: "))
-
-    try:
-        price = float(input("Enter a price: "))
-    except ValueError:
-        print("Try again.")
-        price = float(input("Enter a price: "))
-
-    try:
-        quantity = int(input("Enter a quantity: "))
-    except ValueError:
-        print("Try again.")
-        quantity = int(input("Enter a quantity: "))
-
-    # Creates the new product
+        # If the input is valid
+        else:
+            break
+    
+    # Creates a new product
     new_product = Product(type, price, quantity)
 
     # Adds the new product to the inventory 
@@ -118,19 +106,27 @@ def removeProduct():
     print("\n **Removing A Product From The Inventory**")
     print("------------------------------------")
     displayInventory()
-    
-    try:
-        id = input("Enter the product ID: ")
-    except ValueError:
-        print("Invalid input. Setting PID to 0.")
-        id = "0"
+
+    while True:
+        try:
+            id = input("Enter the product ID: ")
+        
+        # If the input is invalid
+        except ValueError:
+            print("Invalid input. Try again")
+        
+        # If the input is valid
+        else:
+            break
 
     to_delete_index = -1
 
+    # Searches for the PID
     for i, product in enumerate(inventory):
         if product["ID"] == id:
             to_delete_index = i
 
+    # If the PID doesn't exist
     if to_delete_index == -1:
         print("No product with the given ID exists in our inventory.")
     else:
