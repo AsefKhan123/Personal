@@ -20,7 +20,7 @@ class Account:
         self.holder = str(holder)
         self.balance = float(balance)
         self.ID = generate.randint(0, 5000)
-        self.type = float(type)
+        self.type = str(type)
 
     # Returns all the info about an account
     def features(self):
