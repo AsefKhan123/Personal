@@ -10,16 +10,17 @@ import time
 # Welcome the user
 print("Hi! Welcome to your banking portal!")
 
-# Get the user's account
+# Get the user's name
 name = input("What is your name? ")
 
-# Account format
 class Account:
-    def __init__(self, holder, balance, type, ID=None):
-        self.holder = holder
-        self.balance = balance
-        self.ID = ID if ID is not None else generate.randint(0, 5000)
-        self.type = type
+
+    # Account format
+    def __init__(self, holder, balance, type, ID):
+        self.holder = str(holder)
+        self.balance = float(balance)
+        self.ID = generate.randint(0, 5000)
+        self.type = float(type)
 
     # Returns all the info about an account
     def features(self):
@@ -36,13 +37,17 @@ class Account:
             try:
                 deposit = float(input("How much do you want to deposit? "))
 
+                # If the deposit is positive
                 if deposit > 0:
                     self.balance += deposit
                     print(f"Deposited ${deposit:.2f}.")
                     break
-
+                
+                # If the deposit is negative
                 else:
                     print("Deposit must be positive.")
+
+            # If the deposit isn't a number
             except ValueError:
                 print("Enter a valid number.")
 
@@ -51,17 +56,22 @@ class Account:
         while True:
             try:
                 withdrawal = float(input("How much do you want to withdraw? "))
+                
+                # If the withdrawal is a positive number less than the balance
                 if 0 < withdrawal <= self.balance:
                     self.balance -= withdrawal
                     print(f"Withdrew ${withdrawal:.2f}.")
                     break
-
+                
+                # If the withdrawal is more than the balance
                 elif withdrawal > self.balance:
                     print("Insufficient funds.")
 
+                # If the withdrawal is negative
                 else:
                     print("Withdrawal must be positive.")
             
+            # If the withdrawal isn't a number
             except ValueError:
                 print("Enter a valid number.")
 
@@ -113,21 +123,25 @@ def displayMenu():
     print("5. Exit")
     userSelection()
 
+# Finds an account by ID
 def selectAccount():
     while True:
         try:
             ID = int(input("Enter the account ID: "))
+
+            # Searches for the account
             for acc in accounts:
                 if acc.ID == ID:
                     return acc
+            
+            # If the account isn't found
             print("Account not found.")
-            return None
+        
         except ValueError:
             print("Enter a valid account ID.")
 
 # User selection
 def userSelection():
-
     while True:
         choice = input("\nWhich option do you want to pick? Please select a number 1-5: ")
 
@@ -158,7 +172,8 @@ def userSelection():
         elif choice == "5":
             print("Thank you for checking on your bank accounts.")
             break
-
+        
+        # To handle random inputs
         else:
             print("You have not selected a number 1-5.")
 

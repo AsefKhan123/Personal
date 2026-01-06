@@ -134,4 +134,5 @@ def removeProduct():
         print(f"Product {removed_product['ID']} has been removed.")
 
     displayMenu()
+
 displayMenu()
