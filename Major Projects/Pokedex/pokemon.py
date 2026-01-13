@@ -1,10 +1,11 @@
 class Pokemon:
 
     def __init__(self, ID, name, types, description, stats, abilities, height, weight, evolutions = None):
-        
-        # List of pokemon
+
+        # Where each Pokemon will be stored
         pokedex = {}
 
+        # List of pokemon
         self.ID = ID
         self.name = name
         self.types = types
@@ -15,7 +16,7 @@ class Pokemon:
         self.weight = weight
         self.evolutions = evolutions or {}
 
-        # Auto register
+        # Auto register each object
         pokedex[self.ID] = self
 
     def printSummary(self):
@@ -1135,7 +1136,7 @@ Onix = Pokemon(
     abilities = ["Rock Head", "Sturdy", "Weak Armor"],
     height = 8.8,
     weight = 210.0,
-    evolutions = {"next": "Steelix", "method": "Trade (Metal Coat)"}
+    evolutions = {"next": "Steelix", "method": "trading while it's holding a Metal Coat"}
 )
 
 Drowzee = Pokemon(
@@ -1263,3 +1264,824 @@ Hitmonlee = Pokemon(
     height = 1.5,
     weight = 49.8
 )
+
+Hitmonchan = Pokemon(
+    ID = 106,
+    name = "Hitmonchan",
+    types = ["Fighting"],
+    description = "Throws punches faster than the eye can see.",
+    stats = {"HP": 50, "Attack": 105, "Defense": 79, "Special Attack": 35, "Special Defense": 110, "Speed": 76},
+    abilities = ["Keen Eye", "Iron Fist", "Inner Focus"],
+    height = 1.4,
+    weight = 50.2
+)
+
+Lickitung = Pokemon(
+    ID = 107,
+    name = "Lickitung",
+    types = ["Normal"],
+    description = "Its tongue can be over 1.5 times its body length. It licks to investigate.",
+    stats = {"HP": 90, "Attack": 55, "Defense": 75, "Special Attack": 60, "Special Defense": 75, "Speed": 30},
+    abilities = ["Own Tempo", "Oblivious", "Cloud Nine"],
+    height = 1.2,
+    weight = 65.5,
+    evolutions = {"next": "Lickilicky", "method": "Level Up (Gen IV)"}
+)
+
+Koffing = Pokemon(
+    ID = 108,
+    name = "Koffing",
+    types = ["Poison"],
+    description = "Filled with toxic gas. Swells up, and explodes when threatened.",
+    stats = {"HP": 40, "Attack": 65, "Defense": 95, "Special Attack": 60, "Special Defense": 45, "Speed": 35},
+    abilities = ["Levitate"],
+    height = 0.6,
+    weight = 1.0,
+    evolutions = {"next": "Weezing", "method": "Level 35"}
+)
+
+Weezing = Pokemon(
+    ID = 109,
+    name = "Weezing",
+    types = ["Poison"],
+    description = "Generates a horrible stench from its two heads.",
+    stats = {"HP": 65, "Attack": 90, "Defense": 120, "Special Attack": 85, "Special Defense": 70, "Speed": 60},
+    abilities = ["Levitate"],
+    height = 1.2,
+    weight = 9.5
+)
+
+Rhyhorn = Pokemon(
+    ID = 110,
+    name = "Rhyhorn",
+    types = ["Ground", "Rock"],
+    description = "Runs at 40 mph while charging its enemies.",
+    stats = {"HP": 80, "Attack": 85, "Defense": 95, "Special Attack": 30, "Special Defense": 30, "Speed": 25},
+    abilities = ["Lightning Rod", "Rock Head", "Reckless"],
+    height = 1.0,
+    weight = 115.0,
+    evolutions = {"next": "Rhydon", "method": "Level 42"}
+)
+
+Rhydon = Pokemon(
+    ID = 111,
+    name = "Rhydon",
+    types = ["Ground", "Rock"],
+    description = "Its horn can pierce anything. It charges at 40 mph.",
+    stats = {"HP": 105, "Attack": 130, "Defense": 120, "Special Attack": 45, "Special Defense": 45, "Speed": 40},
+    abilities = ["Lightning Rod", "Rock Head", "Reckless"],
+    height = 1.9,
+    weight = 120.0
+)
+
+Chansey = Pokemon(
+    ID = 112,
+    name = "Chansey",
+    types = ["Normal"],
+    description = "Carries a nutritious egg in its pouch. Extremely kind and gentle.",
+    stats = {"HP": 250, "Attack": 5, "Defense": 5, "Special Attack": 35, "Special Defense": 105, "Speed": 50},
+    abilities = ["Natural Cure", "Serene Grace", "Healer"],
+    height = 1.1,
+    weight = 34.6,
+    evolutions = {"next": "Blissey", "method": "Level Up (Happiness)"}
+)
+
+Tangela = Pokemon(
+    ID = 113,
+    name = "Tangela",
+    types = ["Grass"],
+    description = "Its entire body is swathed with thick blue vines.",
+    stats = {"HP": 65, "Attack": 55, "Defense": 115, "Special Attack": 100, "Special Defense": 40, "Speed": 60},
+    abilities = ["Chlorophyll", "Leaf Guard", "Regenerator"],
+    height = 1.0,
+    weight = 35.0,
+    evolutions = {"next": "Tangrowth", "method": "Level Up (Gen IV)"}
+)
+
+Kangaskhan = Pokemon(
+    ID = 114,
+    name = "Kangaskhan",
+    types = ["Normal"],
+    description = "Carries a baby in its pouch. Protects it fiercely.",
+    stats = {"HP": 105, "Attack": 95, "Defense": 80, "Special Attack": 40, "Special Defense": 80, "Speed": 90},
+    abilities = ["Early Bird", "Scrappy", "Inner Focus"],
+    height = 2.2,
+    weight = 80.0
+)
+
+Horsea = Pokemon(
+    ID = 115,
+    name = "Horsea",
+    types = ["Water"],
+    description = "Swims gracefully using its tail. Shoots water from its mouth.",
+    stats = {"HP": 30, "Attack": 40, "Defense": 70, "Special Attack": 70, "Special Defense": 25, "Speed": 60},
+    abilities = ["Swift Swim", "Sniper", "Damp"],
+    height = 0.4,
+    weight = 8.0,
+    evolutions = {"next": "Seadra", "method": "Level 32"}
+)
+
+Seadra = Pokemon(
+    ID = 116,
+    name = "Seadra",
+    types = ["Water"],
+    description = "Strongly swims backward using the fins on its back.",
+    stats = {"HP": 55, "Attack": 65, "Defense": 95, "Special Attack": 95, "Special Defense": 45, "Speed": 85},
+    abilities = ["Poison Point", "Sniper", "Damp"],
+    height = 1.2,
+    weight = 25.0,
+    evolutions = {"next": "Kingdra", "method": "trading while it's holding a Dragon Scale."}
+)
+
+Goldeen = Pokemon(
+    ID = 117,
+    name = "Goldeen",
+    types = ["Water"],
+    description = "Beautiful, elegant Pokémon. Swims gracefully and is admired by all.",
+    stats = {"HP": 45, "Attack": 67, "Defense": 60, "Special Attack": 35, "Special Defense": 50, "Speed": 63},
+    abilities = ["Swift Swim", "Water Veil", "Lightning Rod"],
+    height = 0.6,
+    weight = 15.0,
+    evolutions = {"next": "Seaking", "method": "Level 33"}
+)
+
+Seaking = Pokemon(
+    ID = 118,
+    name = "Seaking",
+    types = ["Water"],
+    description = "Its horn can detect water currents. Swims very powerfully.",
+    stats = {"HP": 80, "Attack": 92, "Defense": 65, "Special Attack": 65, "Special Defense": 80, "Speed": 68},
+    abilities = ["Swift Swim", "Water Veil", "Lightning Rod"],
+    height = 1.3,
+    weight = 39.0
+)
+
+Staryu = Pokemon(
+    ID = 119,
+    name = "Staryu",
+    types = ["Water"],
+    description = "Mysterious Pokémon. Its central core glows with a red light.",
+    stats = {"HP": 30, "Attack": 45, "Defense": 55, "Special Attack": 70, "Special Defense": 55, "Speed": 85},
+    abilities = ["Illuminate", "Natural Cure", "Analytic"],
+    height = 0.8,
+    weight = 34.5,
+    evolutions = {"next": "Starmie", "method": "Water Stone"}
+)
+
+Starmie = Pokemon(
+    ID = 120,
+    name = "Starmie",
+    types = ["Water", "Psychic"],
+    description = "Its core glows in seven colors. It can spin at high speed to attack.",
+    stats = {"HP": 60, "Attack": 75, "Defense": 85, "Special Attack": 100, "Special Defense": 85, "Speed": 115},
+    abilities = ["Illuminate", "Natural Cure", "Analytic"],
+    height = 1.1,
+    weight = 80.0
+)
+
+Stantler = Pokemon(
+    ID = 121,
+    name = "Stantler",
+    types = ["Normal"],
+    description = "Uses its magnificent antlers to sense danger. Can calm people with its gaze.",
+    stats = {"HP": 73, "Attack": 95, "Defense": 62, "Special Attack": 85, "Special Defense": 65, "Speed": 85},
+    abilities = ["Intimidate", "Frisk", "Sap Sipper"],
+    height = 1.4,
+    weight = 71.2
+)
+
+Smeargle = Pokemon(
+    ID = 122,
+    name = "Smeargle",
+    types = ["Normal"],
+    description = "It marks territory by painting everywhere. Can copy any move with Sketch.",
+    stats = {"HP": 55, "Attack": 20, "Defense": 35, "Special Attack": 20, "Special Defense": 45, "Speed": 75},
+    abilities = ["Own Tempo", "Technician", "Moody"],
+    height = 1.2,
+    weight = 58.0
+)
+
+Tauros = Pokemon(
+    ID = 123,
+    name = "Tauros",
+    types = ["Normal"],
+    description = "Runs at full speed and strikes with its three tails.",
+    stats = {"HP": 75, "Attack": 100, "Defense": 95, "Special Attack": 40, "Special Defense": 70, "Speed": 110},
+    abilities = ["Intimidate", "Anger Point", "Sheer Force"],
+    height = 1.4,
+    weight = 88.4
+)
+
+Magikarp = Pokemon(
+    ID = 124,
+    name = "Magikarp",
+    types = ["Water"],
+    description = "Weak and splashy, but it evolves into a powerful Pokémon.",
+    stats = {"HP": 20, "Attack": 10, "Defense": 55, "Special Attack": 15, "Special Defense": 20, "Speed": 80},
+    abilities = ["Swift Swim", "Rattled"],
+    height = 0.9,
+    weight = 10.0,
+    evolutions = {"next": "Gyarados", "method": "Level 20"}
+)
+
+Gyarados = Pokemon(
+    ID = 125,
+    name = "Gyarados",
+    types = ["Water", "Flying"],
+    description = "Aggressive and violent. Known to destroy whole cities when angered.",
+    stats = {"HP": 95, "Attack": 125, "Defense": 79, "Special Attack": 60, "Special Defense": 100, "Speed": 81},
+    abilities = ["Intimidate", "Moxie"],
+    height = 6.5,
+    weight = 235.0
+)
+
+Lapras = Pokemon(
+    ID = 126,
+    name = "Lapras",
+    types = ["Water", "Ice"],
+    description = "Gentle and intelligent. Can ferry people across bodies of water.",
+    stats = {"HP": 130, "Attack": 85, "Defense": 80, "Special Attack": 85, "Special Defense": 95, "Speed": 60},
+    abilities = ["Water Absorb", "Shell Armor", "Hydration"],
+    height = 2.5,
+    weight = 220.0
+)
+
+Ditto = Pokemon(
+    ID = 127,
+    name = "Ditto",
+    types = ["Normal"],
+    description = "Can transform into anything. Mimics movements and appearance perfectly.",
+    stats = {"HP": 48, "Attack": 48, "Defense": 48, "Special Attack": 48, "Special Defense": 48, "Speed": 48},
+    abilities = ["Limber", "Imposter"],
+    height = 0.3,
+    weight = 4.0,
+    evolutions = {}
+)
+
+Eevee = Pokemon(
+    ID = 128,
+    name = "Eevee",
+    types = ["Normal"],
+    description = "Its genetic code is unstable. Can evolve into many forms.",
+    stats = {"HP": 55, "Attack": 55, "Defense": 50, "Special Attack": 45, "Special Defense": 65, "Speed": 55},
+    abilities = ["Run Away", "Adaptability", "Anticipation"],
+    height = 0.3,
+    weight = 6.5,
+    evolutions = {
+        "Vaporeon": "Use Water Stone",
+        "Jolteon": "Use Thunder Stone",
+        "Flareon": "Use Fire Stone"
+    }
+)
+
+Vaporeon = Pokemon(
+    ID = 129,
+    name = "Vaporeon",
+    types = ["Water"],
+    description = "Adapted to water. Can melt into water to hide.",
+    stats = {"HP": 130, "Attack": 65, "Defense": 60, "Special Attack": 110, "Special Defense": 95, "Speed": 65},
+    abilities = ["Water Absorb", "Hydration"],
+    height = 1.0,
+    weight = 29.0
+)
+
+Jolteon = Pokemon(
+    ID = 130,
+    name = "Jolteon",
+    types = ["Electric"],
+    description = "Extremely fast and generates electricity from friction in its fur.",
+    stats = {"HP": 65, "Attack": 65, "Defense": 60, "Special Attack": 110, "Special Defense": 95, "Speed": 130},
+    abilities = ["Volt Absorb", "Quick Feet"],
+    height = 0.8,
+    weight = 24.5
+)
+
+Flareon = Pokemon(
+    ID = 131,
+    name = "Flareon",
+    types = ["Fire"],
+    description = "Has a fiery coat. When storing heat in its body, it can reach high temperatures.",
+    stats = {"HP": 65, "Attack": 130, "Defense": 60, "Special Attack": 95, "Special Defense": 110, "Speed": 65},
+    abilities = ["Flash Fire", "Guts"],
+    height = 0.9,
+    weight = 25.0
+)
+
+Porygon = Pokemon(
+    ID = 132,
+    name = "Porygon",
+    types = ["Normal"],
+    description = "A Pokémon constructed entirely of programming code. Can move freely in cyberspace.",
+    stats = {"HP": 65, "Attack": 60, "Defense": 70, "Special Attack": 85, "Special Defense": 75, "Speed": 40},
+    abilities = ["Trace", "Download", "Analytic"],
+    height = 0.8,
+    weight = 36.5
+)
+
+Omanyte = Pokemon(
+    ID = 133,
+    name = "Omanyte",
+    types = ["Rock", "Water"],
+    description = "An ancient Pokémon revived from a fossil. Uses its tentacles to move and catch prey.",
+    stats = {"HP": 35, "Attack": 40, "Defense": 100, "Special Attack": 90, "Special Defense": 55, "Speed": 35},
+    abilities = ["Swift Swim", "Shell Armor", "Weak Armor"],
+    height = 0.4,
+    weight = 7.5,
+    evolutions = {"next": "Omastar", "method": "Level 40"}
+)
+
+Omastar = Pokemon(
+    ID = 134,
+    name = "Omastar",
+    types = ["Rock", "Water"],
+    description = "Uses its 10 tentacles to grasp prey. Its shell is extremely hard.",
+    stats = {"HP": 70, "Attack": 60, "Defense": 125, "Special Attack": 115, "Special Defense": 70, "Speed": 55},
+    abilities = ["Swift Swim", "Shell Armor", "Weak Armor"],
+    height = 1.0,
+    weight = 35.0
+)
+
+Kabuto = Pokemon(
+    ID = 135,
+    name = "Kabuto",
+    types = ["Rock", "Water"],
+    description = "A Pokémon revived from a fossil. Hides under rocks and scavenges for food.",
+    stats = {"HP": 30, "Attack": 80, "Defense": 90, "Special Attack": 55, "Special Defense": 45, "Speed": 55},
+    abilities = ["Battle Armor", "Swift Swim"],
+    height = 0.5,
+    weight = 11.5,
+    evolutions = {"next": "Kabutops", "method": "Level 40"}
+)
+
+Kabutops = Pokemon(
+    ID = 136,
+    name = "Kabutops",
+    types = ["Rock", "Water"],
+    description = "Swiftly moves through water and on land using its sickle-shaped claws.",
+    stats = {"HP": 60, "Attack": 115, "Defense": 105, "Special Attack": 65, "Special Defense": 70, "Speed": 80},
+    abilities = ["Battle Armor", "Swift Swim"],
+    height = 1.3,
+    weight = 40.5
+)
+
+Aerodactyl = Pokemon(
+    ID = 136,
+    name = "Aerodactyl",
+    types = ["Rock", "Flying"],
+    description = "A prehistoric Pokémon resurrected from a fossil. Extremely fast in flight.",
+    stats = {"HP": 80, "Attack": 105, "Defense": 65, "Special Attack": 60, "Special Defense": 75, "Speed": 130},
+    abilities = ["Rock Head", "Pressure", "Unnerve"],
+    height = 1.8,
+    weight = 59.0
+)
+
+Snorlax = Pokemon(
+    ID = 137,
+    name = "Snorlax",
+    types = ["Normal"],
+    description = "Always sleeping. Very docile. Its stomach can digest almost anything.",
+    stats = {"HP": 160, "Attack": 110, "Defense": 65, "Special Attack": 65, "Special Defense": 110, "Speed": 30},
+    abilities = ["Immunity", "Thick Fat", "Gluttony"],
+    height = 2.1,
+    weight = 460.0
+)
+
+Articuno = Pokemon(
+    ID = 138,
+    name = "Articuno",
+    types = ["Ice", "Flying"],
+    description = "A legendary bird. Can control ice and freeze opponents at will.",
+    stats = {"HP": 90, "Attack": 85, "Defense": 100, "Special Attack": 95, "Special Defense": 125, "Speed": 85},
+    abilities = ["Pressure", "Snow Cloak"],
+    height = 1.7,
+    weight = 55.4
+)
+
+Zapdos = Pokemon(
+    ID = 139,
+    name = "Zapdos",
+    types = ["Electric", "Flying"],
+    description = "A legendary bird. Its electric attacks can shock entire fields instantly.",
+    stats = {"HP": 90, "Attack": 90, "Defense": 85, "Special Attack": 125, "Special Defense": 90, "Speed": 100},
+    abilities = ["Pressure", "Static"],
+    height = 1.6,
+    weight = 52.6
+)
+
+Moltres = Pokemon(
+    ID = 140,
+    name = "Moltres",
+    types = ["Fire", "Flying"],
+    description = "A legendary bird. It blazes brightly as it flies, incinerating everything.",
+    stats = {"HP": 90, "Attack": 100, "Defense": 90, "Special Attack": 125, "Special Defense": 85, "Speed": 90},
+    abilities = ["Pressure", "Flame Body"],
+    height = 2.0,
+    weight = 60.0
+)
+
+Dratini = Pokemon(
+    ID = 141,
+    name = "Dratini",
+    types = ["Dragon"],
+    description = "A mystical Pokémon that sheds its skin as it grows. Very agile in water.",
+    stats = {"HP": 41, "Attack": 64, "Defense": 45, "Special Attack": 50, "Special Defense": 50, "Speed": 50},
+    abilities = ["Shed Skin", "Marvel Scale"],
+    height = 1.8,
+    weight = 3.3,
+    evolutions = {"next": "Dragonair", "method": "Level 30"}
+)
+
+Dragonair = Pokemon(
+    ID = 142,
+    name = "Dragonair",
+    types = ["Dragon"],
+    description = "A mystical Pokémon that floats gracefully. Has a serene aura that calms storms.",
+    stats = {"HP": 61, "Attack": 84, "Defense": 65, "Special Attack": 70, "Special Defense": 70, "Speed": 70},
+    abilities = ["Shed Skin", "Marvel Scale"],
+    height = 4.0,
+    weight = 16.5,
+    evolutions = {"next": "Dragonite", "method": "Level 55"}
+)
+
+Dragonite = Pokemon(
+    ID = 143,
+    name = "Dragonite",
+    types = ["Dragon", "Flying"],
+    description = "Extremely powerful and intelligent. Can circle the globe in just 16 hours.",
+    stats = {"HP": 91, "Attack": 134, "Defense": 95, "Special Attack": 100, "Special Defense": 100, "Speed": 80},
+    abilities = ["Inner Focus", "Multiscale"],
+    height = 2.2,
+    weight = 210.0
+)
+
+Mewtwo = Pokemon(
+    ID = 144,
+    name = "Mewtwo",
+    types = ["Psychic"],
+    description = "A genetically-engineered Pokémon created from Mew’s DNA. Extremely powerful.",
+    stats = {"HP": 106, "Attack": 110, "Defense": 90, "Special Attack": 154, "Special Defense": 90, "Speed": 130},
+    abilities = ["Pressure", "Unnerve"],
+    height = 2.0,
+    weight = 122.0
+)
+
+Mew = Pokemon(
+    ID = 145,
+    name = "Mew",
+    types = ["Psychic"],
+    description = "A mythical Pokémon said to possess the genetic code of all Pokémon.",
+    stats = {"HP": 100, "Attack": 100, "Defense": 100, "Special Attack": 100, "Special Defense": 100, "Speed": 100},
+    abilities = ["Synchronize"],
+    height = 0.4,
+    weight = 4.0
+)
+
+Chikorita = Pokemon(
+    ID = 152,
+    name = "Chikorita",
+    types = ["Grass"],
+    description = "A sweet aroma from its leaf soothes emotions. Very friendly and calm.",
+    stats = {"HP": 45, "Attack": 49, "Defense": 65, "Special Attack": 49, "Special Defense": 65, "Speed": 45},
+    abilities = ["Overgrow", "Leaf Guard"],
+    height = 0.9,
+    weight = 6.4,
+    evolutions = {"next": "Bayleef", "method": "Level 16"}
+)
+
+Bayleef = Pokemon(
+    ID = 153,
+    name = "Bayleef",
+    types = ["Grass"],
+    description = "The aroma from the leaf around its neck is invigorating. Wakes allies’ spirits.",
+    stats = {"HP": 60, "Attack": 62, "Defense": 80, "Special Attack": 63, "Special Defense": 80, "Speed": 60},
+    abilities = ["Overgrow", "Leaf Guard"],
+    height = 1.2,
+    weight = 15.8,
+    evolutions = {"next": "Meganium", "method": "Level 32"}
+)
+
+Meganium = Pokemon(
+    ID = 154,
+    name = "Meganium",
+    types = ["Grass"],
+    description = "The aroma from its flower can calm any hostile feeling.",
+    stats = {"HP": 80, "Attack": 82, "Defense": 100, "Special Attack": 83, "Special Defense": 100, "Speed": 80},
+    abilities = ["Overgrow", "Leaf Guard"],
+    height = 1.8,
+    weight = 100.5
+)
+
+Cyndaquil = Pokemon(
+    ID = 155,
+    name = "Cyndaquil",
+    types = ["Fire"],
+    description = "Flames erupt from its back when startled or attacked.",
+    stats = {"HP": 39, "Attack": 52, "Defense": 43, "Special Attack": 60, "Special Defense": 50, "Speed": 65},
+    abilities = ["Blaze", "Flash Fire"],
+    height = 0.5,
+    weight = 7.9,
+    evolutions = {"next": "Quilava", "method": "Level 14"}
+)
+
+Quilava = Pokemon(
+    ID = 156,
+    name = "Quilava",
+    types = ["Fire"],
+    description = "Its flames burn fiercely when angered. Known for its speed and agility.",
+    stats = {"HP": 58, "Attack": 64, "Defense": 58, "Special Attack": 80, "Special Defense": 65, "Speed": 80},
+    abilities = ["Blaze", "Flash Fire"],
+    height = 0.9,
+    weight = 19.0,
+    evolutions = {"next": "Typhlosion", "method": "Level 36"}
+)
+
+Typhlosion = Pokemon(
+    ID = 157,
+    name = "Typhlosion",
+    types = ["Fire"],
+    description = "Its fiery mane can scorch everything around it. Highly aggressive in battle.",
+    stats = {"HP": 78, "Attack": 84, "Defense": 78, "Special Attack": 109, "Special Defense": 85, "Speed": 100},
+    abilities = ["Blaze", "Flash Fire"],
+    height = 1.7,
+    weight = 79.5
+)
+
+Totodile = Pokemon(
+    ID = 158,
+    name = "Totodile",
+    types = ["Water"],
+    description = "A little troublemaker. Its powerful jaws can crush anything.",
+    stats = {"HP": 50, "Attack": 65, "Defense": 64, "Special Attack": 44, "Special Defense": 48, "Speed": 43},
+    abilities = ["Torrent", "Sheer Force"],
+    height = 0.6,
+    weight = 9.5,
+    evolutions = {"next": "Croconaw", "method": "Level 18"}
+)
+
+Croconaw = Pokemon(
+    ID = 159,
+    name = "Croconaw",
+    types = ["Water"],
+    description = "Its jaws are powerful enough to crush rocks. Enjoys tearing things apart.",
+    stats = {"HP": 65, "Attack": 80, "Defense": 80, "Special Attack": 59, "Special Defense": 63, "Speed": 58},
+    abilities = ["Torrent", "Sheer Force"],
+    height = 1.1,
+    weight = 25.0,
+    evolutions = {"next": "Feraligatr", "method": "Level 30"}
+)
+
+Feraligatr = Pokemon(
+    ID = 160,
+    name = "Feraligatr",
+    types = ["Water"],
+    description = "Extremely strong jaw. It dominates aquatic and land battles alike.",
+    stats = {"HP": 85, "Attack": 105, "Defense": 100, "Special Attack": 79, "Special Defense": 83, "Speed": 78},
+    abilities = ["Torrent", "Sheer Force"],
+    height = 2.3,
+    weight = 88.8
+)
+
+Sentret = Pokemon(
+    ID = 161,
+    name = "Sentret",
+    types = ["Normal"],
+    description = "Stands on its tail to survey its surroundings. Extremely alert.",
+    stats = {"HP": 35, "Attack": 46, "Defense": 34, "Special Attack": 35, "Special Defense": 45, "Speed": 20},
+    abilities = ["Run Away", "Keen Eye", "Frisk"],
+    height = 0.8,
+    weight = 6.0,
+    evolutions = {"next": "Furret", "method": "Level 15"}
+)
+
+Furret = Pokemon(
+    ID = 162,
+    name = "Furret",
+    types = ["Normal"],
+    description = "Very agile. Its long body allows it to slither quickly through narrow spaces.",
+    stats = {"HP": 85, "Attack": 76, "Defense": 64, "Special Attack": 45, "Special Defense": 55, "Speed": 90},
+    abilities = ["Run Away", "Keen Eye", "Frisk"],
+    height = 1.8,
+    weight = 32.5
+)
+
+Hoothoot = Pokemon(
+    ID = 163,
+    name = "Hoothoot",
+    types = ["Normal", "Flying"],
+    description = "Always keeps one eye open. Uses echo-location to navigate.",
+    stats = {"HP": 60, "Attack": 30, "Defense": 30, "Special Attack": 36, "Special Defense": 56, "Speed": 50},
+    abilities = ["Insomnia", "Keen Eye", "Tinted Lens"],
+    height = 0.7,
+    weight = 21.2,
+    evolutions = {"next": "Noctowl", "method": "Level 20"}
+)
+
+Noctowl = Pokemon(
+    ID = 164,
+    name = "Noctowl",
+    types = ["Normal", "Flying"],
+    description = "A highly intelligent Pokémon. Can rotate its head almost 180 degrees.",
+    stats = {"HP": 100, "Attack": 50, "Defense": 50, "Special Attack": 76, "Special Defense": 96, "Speed": 70},
+    abilities = ["Insomnia", "Keen Eye", "Tinted Lens"],
+    height = 1.6,
+    weight = 40.8
+)
+
+Ledyba = Pokemon(
+    ID = 165,
+    name = "Ledyba",
+    types = ["Bug", "Flying"],
+    description = "Gathers in swarms. Friendly and hardworking, often seen helping others.",
+    stats = {"HP": 40, "Attack": 20, "Defense": 30, "Special Attack": 40, "Special Defense": 80, "Speed": 55},
+    abilities = ["Swarm", "Early Bird", "Rattled"],
+    height = 0.6,
+    weight = 10.8,
+    evolutions = {"next": "Ledian", "method": "Level 18"}
+)
+
+Ledian = Pokemon(
+    ID = 166,
+    name = "Ledian",
+    types = ["Bug", "Flying"],
+    description = "Flys in swarms. Uses its legs to fight and antennae to sense danger.",
+    stats = {"HP": 55, "Attack": 35, "Defense": 50, "Special Attack": 55, "Special Defense": 110, "Speed": 85},
+    abilities = ["Swarm", "Early Bird", "Rattled"],
+    height = 1.2,
+    weight = 35.6
+)
+
+Spinarak = Pokemon(
+    ID = 167,
+    name = "Spinarak",
+    types = ["Bug", "Poison"],
+    description = "Spins silk and weaves it into traps to catch prey.",
+    stats = {"HP": 40, "Attack": 60, "Defense": 40, "Special Attack": 40, "Special Defense": 40, "Speed": 30},
+    abilities = ["Swarm", "Insomnia", "Sniper"],
+    height = 0.5,
+    weight = 8.5,
+    evolutions = {"next": "Ariados", "method": "Level 22"}
+)
+
+Ariados = Pokemon(
+    ID = 168,
+    name = "Ariados",
+    types = ["Bug", "Poison"],
+    description = "Uses its long legs to move swiftly and to tie prey in sticky webs.",
+    stats = {"HP": 70, "Attack": 90, "Defense": 70, "Special Attack": 60, "Special Defense": 70, "Speed": 40},
+    abilities = ["Swarm", "Insomnia", "Sniper"],
+    height = 1.1,
+    weight = 35.0
+)
+
+Crobat = Pokemon(
+    ID = 169,
+    name = "Crobat",
+    types = ["Poison", "Flying"],
+    description = "Extremely fast. Flies silently to attack with stealth.",
+    stats = {"HP": 85, "Attack": 90, "Defense": 80, "Special Attack": 70, "Special Defense": 80, "Speed": 130},
+    abilities = ["Inner Focus", "Infiltrator"],
+    height = 1.8,
+    weight = 75.0
+)
+
+Chinchou = Pokemon(
+    ID = 170,
+    name = "Chinchou",
+    types = ["Water", "Electric"],
+    description = "Generates electricity from its antennae to stun foes and attract prey.",
+    stats = {"HP": 75, "Attack": 38, "Defense": 38, "Special Attack": 56, "Special Defense": 56, "Speed": 67},
+    abilities = ["Volt Absorb", "Illuminate", "Water Absorb"],
+    height = 0.5,
+    weight = 12.0,
+    evolutions = {"next": "Lanturn", "method": "Level 27"}
+)
+
+Lanturn = Pokemon(
+    ID = 171,
+    name = "Lanturn",
+    types = ["Water", "Electric"],
+    description = "Its body lights up to attract prey and communicate with others.",
+    stats = {"HP": 125, "Attack": 58, "Defense": 58, "Special Attack": 76, "Special Defense": 76, "Speed": 67},
+    abilities = ["Volt Absorb", "Illuminate", "Water Absorb"],
+    height = 1.2,
+    weight = 22.5
+)
+
+Pichu = Pokemon(
+    ID = 172,
+    name = "Pichu",
+    types = ["Electric"],
+    description = "A tiny Pokémon that stores electricity in its cheeks. Shocks easily when excited.",
+    stats = {"HP": 20, "Attack": 40, "Defense": 15, "Special Attack": 35, "Special Defense": 35, "Speed": 60},
+    abilities = ["Static", "Lightning Rod"],
+    height = 0.3,
+    weight = 2.0,
+    evolutions = {"next": "Pikachu", "method": "Level Up (Happiness)"}
+)
+
+Cleffa = Pokemon(
+    ID = 173,
+    name = "Cleffa",
+    types = ["Fairy"],
+    description = "A tiny Pokémon that brings joy. Loves to play in the moonlight.",
+    stats = {"HP": 50, "Attack": 25, "Defense": 28, "Special Attack": 45, "Special Defense": 55, "Speed": 15},
+    abilities = ["Cute Charm", "Magic Guard", "Friend Guard"],
+    height = 0.3,
+    weight = 3.0,
+    evolutions = {"next": "Clefairy", "method": "Level Up (Happiness)"}
+)
+
+Igglybuff = Pokemon(
+    ID = 174,
+    name = "Igglybuff",
+    types = ["Normal", "Fairy"],
+    description = "Sings lullabies to calm others. Its soft body absorbs impacts.",
+    stats = {"HP": 90, "Attack": 30, "Defense": 15, "Special Attack": 40, "Special Defense": 20, "Speed": 15},
+    abilities = ["Cute Charm", "Competitive", "Friend Guard"],
+    height = 0.3,
+    weight = 1.0,
+    evolutions = {"next": "Jigglypuff", "method": "Level Up (Happiness)"}
+)
+
+Togepi = Pokemon(
+    ID = 175,
+    name = "Togepi",
+    types = ["Fairy"],
+    description = "Born with happiness in its shell. Its joy spreads to others.",
+    stats = {"HP": 35, "Attack": 20, "Defense": 65, "Special Attack": 40, "Special Defense": 65, "Speed": 20},
+    abilities = ["Hustle", "Serene Grace", "Super Luck"],
+    height = 0.3,
+    weight = 1.5,
+    evolutions = {"next": "Togetic", "method": "Level Up (Happiness)"}
+)
+
+Togetic = Pokemon(
+    ID = 176,
+    name = "Togetic",
+    types = ["Fairy", "Flying"],
+    description = "Spreads joy wherever it flies. Loved for its gentle nature.",
+    stats = {"HP": 55, "Attack": 40, "Defense": 85, "Special Attack": 80, "Special Defense": 105, "Speed": 40},
+    abilities = ["Hustle", "Serene Grace", "Super Luck"],
+    height = 0.6,
+    weight = 3.2
+)
+
+Natu = Pokemon(
+    ID = 177,
+    name = "Natu",
+    types = ["Psychic", "Flying"],
+    description = "Small but alert. Can sense the emotions of people and Pokémon.",
+    stats = {"HP": 40, "Attack": 50, "Defense": 45, "Special Attack": 70, "Special Defense": 45, "Speed": 70},
+    abilities = ["Synchronize", "Early Bird", "Magic Bounce"],
+    height = 0.2,
+    weight = 2.0,
+    evolutions = {"next": "Xatu", "method": "Level 25"}
+)
+
+Xatu = Pokemon(
+    ID = 178,
+    name = "Xatu",
+    types = ["Psychic", "Flying"],
+    description = "Stands motionless while observing the sun. Can predict the future.",
+    stats = {"HP": 65, "Attack": 75, "Defense": 70, "Special Attack": 95, "Special Defense": 70, "Speed": 95},
+    abilities = ["Synchronize", "Early Bird", "Magic Bounce"],
+    height = 1.5,
+    weight = 15.0
+)
+
+Mareep = Pokemon(
+    ID = 179,
+    name = "Mareep",
+    types = ["Electric"],
+    description = "Its fluffy coat stores electricity. Sparks occur when its coat is rubbed.",
+    stats = {"HP": 55, "Attack": 40, "Defense": 40, "Special Attack": 65, "Special Defense": 45, "Speed": 35},
+    abilities = ["Static", "Plus"],
+    height = 0.6,
+    weight = 7.8,
+    evolutions = {"next": "Flaaffy", "method": "Level 15"}
+)
+
+Flaaffy = Pokemon(
+    ID = 180,
+    name = "Flaaffy",
+    types = ["Electric"],
+    description = "Its fleece becomes electrically charged. Can fire electricity when attacked.",
+    stats = {"HP": 70, "Attack": 55, "Defense": 55, "Special Attack": 80, "Special Defense": 60, "Speed": 45},
+    abilities = ["Static", "Plus"],
+    height = 0.8,
+    weight = 13.3,
+    evolutions = {"next": "Ampharos", "method": "Level 30"}
+)
+
+Ampharos = Pokemon(
+    ID = 181,
+    name = "Ampharos",
+    types = ["Electric"],
+    description = "The light from its tail can be seen for miles, guiding travelers.",
+    stats = {"HP": 90, "Attack": 75, "Defense": 85, "Special Attack": 115, "Special Defense": 90, "Speed": 55},
+    abilities = ["Static", "Plus"],
+    height = 1.4,
+    weight = 61.5
+)
+
+# So if we didn't get our kit, we need to set it up and set the VNC? Am I right?
