@@ -1,9 +1,9 @@
+# Where each Pokemon will be stored
+pokedex = {}
+
 class Pokemon:
 
     def __init__(self, ID, name, types, description, stats, abilities, height, weight, evolutions = None):
-
-        # Where each Pokemon will be stored
-        pokedex = {}
 
         # List of pokemon
         self.ID = ID
@@ -57,13 +57,13 @@ class Pokemon:
             print(f"{self.name} is the final form.")
 
         # Single evolution
-        elif isinstance(self.evolutions, dict):
+        elif "next" in self.evolutions:
             print(f"Evolves into {self.evolutions['next']} by {self.evolutions['method']}")
 
         # Branched evolutions
-        elif isinstance(self.evolutions, list):
-            for evo in self.evolutions:
-                print(f"Evolves into {evo['next']} by {evo['method']}")
+        else:
+            for evo, method in self.evolutions.items():
+                print(f"Evolves into {evo} by {method}")
         
         print()
 
@@ -560,15 +560,12 @@ Gloom = Pokemon(
     ID = 43,
     name = "Gloom",
     types = ["Grass", "Poison"],
-    description = "The fluid that oozes from its mouth is not drool.",
+    description = "The honey it drools smells so atrocious that it can curl noses over a mile away.",
     stats = {"HP": 60, "Attack": 65, "Defense": 70, "Special Attack": 85, "Special Defense": 75, "Speed": 40},
     abilities = ["Chlorophyll", "Stench"],
     height = 0.8,
     weight = 8.6,
-    evolutions = [
-        {"next": "Vileplume", "method": "Leaf Stone"},
-        {"next": "Bellossom", "method": "Sun Stone"}
-    ]
+    evolutions = {"Vileplume": "Leaf Stone", "Bellossom": "Sun Stone"}
 )
 
 Vileplume = Pokemon(
@@ -756,18 +753,15 @@ Poliwag = Pokemon(
 )
 
 Poliwhirl = Pokemon(
-    ID = 60,
+    ID = 61,
     name = "Poliwhirl",
     types = ["Water"],
-    description = "Capable of living in or out of water.",
+    description = "Its skin is always wet. The spiral pattern is its vital organs showing through.",
     stats = {"HP": 65, "Attack": 65, "Defense": 65, "Special Attack": 50, "Special Defense": 50, "Speed": 90},
     abilities = ["Water Absorb", "Damp", "Swift Swim"],
     height = 1.0,
     weight = 20.0,
-    evolutions = [
-        {"next": "Poliwrath", "method": "Water Stone"},
-        {"next": "Politoed", "method": "King's Rock (Trade)"}
-    ]
+    evolutions = {"Poliwrath": "Water Stone", "Politoed": "King's Rock"}
 )
 
 Poliwrath = Pokemon(
@@ -849,6 +843,44 @@ Machamp = Pokemon(
     abilities = ["Guts", "No Guard", "Steadfast"],
     height = 1.6,
     weight = 130.0
+)
+
+Bellsprout = Pokemon(
+    ID = 69,
+    name = "Bellsprout",
+    types = ["Grass", "Poison"],
+    description = "A carnivorous Pokémon that traps and eats bugs. Uses its roots to absorb nutrients.",
+    stats = {
+        "HP": 50,
+        "Attack": 75,
+        "Defense": 35,
+        "Special Attack": 70,
+        "Special Defense": 30,
+        "Speed": 40
+    },
+    abilities = ["Chlorophyll", "Gluttony"],
+    height = 0.7,
+    weight = 4.0,
+    evolutions = {"next": "Weepinbell", "method": "Level 21"}
+)
+
+Weepinbell = Pokemon(
+    ID = 70,
+    name = "Weepinbell",
+    types = ["Grass", "Poison"],
+    description = "It spits poison powder to immobilize enemies, then finishes them with acid.",
+    stats = {
+        "HP": 65,
+        "Attack": 90,
+        "Defense": 50,
+        "Special Attack": 85,
+        "Special Defense": 45,
+        "Speed": 55
+    },
+    abilities = ["Chlorophyll", "Gluttony"],
+    height = 1.0,
+    weight = 6.4,
+    evolutions = {"next": "Victreebel", "method": "Leaf Stone"}
 )
 
 Victreebel = Pokemon(
@@ -947,12 +979,12 @@ Slowpoke = Pokemon(
     ID = 78,
     name = "Slowpoke",
     types = ["Water", "Psychic"],
-    description = "Incredibly slow and dopey. It takes five seconds for it to feel pain.",
+    description = "Incredibly slow and dopey. Takes five seconds to feel pain.",
     stats = {"HP": 90, "Attack": 65, "Defense": 65, "Special Attack": 40, "Special Defense": 40, "Speed": 15},
     abilities = ["Oblivious", "Own Tempo", "Regenerator"],
     height = 1.2,
     weight = 36.0,
-    evolutions = {"next": "Slowbro", "method": "Level 37"}
+    evolutions = {"Slowbro": "Level 37", "Slowking": "King's Rock"}
 )
 
 Slowbro = Pokemon(
@@ -1519,18 +1551,23 @@ Ditto = Pokemon(
 )
 
 Eevee = Pokemon(
-    ID = 128,
+    ID = 133,
     name = "Eevee",
     types = ["Normal"],
-    description = "Its genetic code is unstable. Can evolve into many forms.",
+    description = "Its genetic code is unstable, so it could evolve in a variety of ways.",
     stats = {"HP": 55, "Attack": 55, "Defense": 50, "Special Attack": 45, "Special Defense": 65, "Speed": 55},
     abilities = ["Run Away", "Adaptability", "Anticipation"],
     height = 0.3,
     weight = 6.5,
     evolutions = {
-        "Vaporeon": "Use Water Stone",
-        "Jolteon": "Use Thunder Stone",
-        "Flareon": "Use Fire Stone"
+        "Vaporeon": "Water Stone",
+        "Jolteon": "Thunder Stone",
+        "Flareon": "Fire Stone",
+        "Espeon": "Happiness at Day",
+        "Umbreon": "Happiness at Night",
+        "Leafeon": "Leaf Stone",
+        "Glaceon": "Ice Stone",
+        "Sylveon": "Happiness & Fairy Move"
     }
 )
 
@@ -2084,4 +2121,177 @@ Ampharos = Pokemon(
     weight = 61.5
 )
 
-# So if we didn't get our kit, we need to set it up and set the VNC? Am I right?
+Bellossom = Pokemon(
+    ID = 182,
+    name = "Bellossom",
+    types = ["Grass"],
+    description = "Dances gracefully to draw out the full power of flowers.",
+    stats = {"HP": 75, "Attack": 80, "Defense": 95, "Special Attack": 90, "Special Defense": 100, "Speed": 50},
+    abilities = ["Chlorophyll", "Healer"],
+    height = 0.4,
+    weight = 5.8
+)
+
+Marill = Pokemon(
+    ID = 183,
+    name = "Marill",
+    types = ["Water", "Fairy"],
+    description = "Uses its tail as a buoy. Its oil-filled tail helps it float.",
+    stats = {"HP": 70, "Attack": 20, "Defense": 50, "Special Attack": 20, "Special Defense": 50, "Speed": 40},
+    abilities = ["Thick Fat", "Huge Power", "Sap Sipper"],
+    height = 0.4,
+    weight = 8.5,
+    evolutions = {"next": "Azumarill", "method": "Level 18"}
+)
+
+Azumarill = Pokemon(
+    ID = 184,
+    name = "Azumarill",
+    types = ["Water", "Fairy"],
+    description = "Its long ears are powerful sensors. Can detect movements in water.",
+    stats = {"HP": 100, "Attack": 50, "Defense": 80, "Special Attack": 60, "Special Defense": 80, "Speed": 50},
+    abilities = ["Thick Fat", "Huge Power", "Sap Sipper"],
+    height = 0.8,
+    weight = 28.5
+)
+
+Sudowoodo = Pokemon(
+    ID = 185,
+    name = "Sudowoodo",
+    types = ["Rock"],
+    description = "Disguises itself as a tree to avoid attack. Hates water.",
+    stats = {"HP": 70, "Attack": 100, "Defense": 115, "Special Attack": 30, "Special Defense": 65, "Speed": 30},
+    abilities = ["Sturdy", "Rock Head", "Rattled"],
+    height = 1.2,
+    weight = 38.0
+)
+
+Politoed = Pokemon(
+    ID = 186,
+    name = "Politoed",
+    types = ["Water"],
+    description = "The leader of Poliwag and Poliwhirl. Its cry echoes across water.",
+    stats = {"HP": 90, "Attack": 75, "Defense": 75, "Special Attack": 90, "Special Defense": 100, "Speed": 70},
+    abilities = ["Water Absorb", "Damp", "Drizzle"],
+    height = 1.1,
+    weight = 33.9,
+    evolutions = {"method": "Trading while it's holding a King's Rock"}
+)
+
+Hoppip = Pokemon(
+    ID = 187,
+    name = "Hoppip",
+    types = ["Grass", "Flying"],
+    description = "Floats on the wind. If it senses danger, it drifts away.",
+    stats = {"HP": 35, "Attack": 35, "Defense": 40, "Special Attack": 35, "Special Defense": 55, "Speed": 50},
+    abilities = ["Chlorophyll", "Leaf Guard", "Infiltrator"],
+    height = 0.4,
+    weight = 0.5,
+    evolutions = {"next": "Skiploom", "method": "Level 18"}
+)
+
+Skiploom = Pokemon(
+    ID = 188,
+    name = "Skiploom",
+    types = ["Grass", "Flying"],
+    description = "Blooms when the weather warms. Its petals open wide.",
+    stats = {"HP": 55, "Attack": 45, "Defense": 50, "Special Attack": 45, "Special Defense": 65, "Speed": 80},
+    abilities = ["Chlorophyll", "Leaf Guard", "Infiltrator"],
+    height = 0.6,
+    weight = 1.0,
+    evolutions = {"next": "Jumpluff", "method": "Level 27"}
+)
+
+Jumpluff = Pokemon(
+    ID = 189,
+    name = "Jumpluff",
+    types = ["Grass", "Flying"],
+    description = "Rides warm southern winds. Can travel vast distances.",
+    stats = {"HP": 75, "Attack": 55, "Defense": 70, "Special Attack": 55, "Special Defense": 95, "Speed": 110},
+    abilities = ["Chlorophyll", "Leaf Guard", "Infiltrator"],
+    height = 0.8,
+    weight = 3.0
+)
+
+Aipom = Pokemon(
+    ID = 190,
+    name = "Aipom",
+    types = ["Normal"],
+    description = "Uses its tail to hang from trees and snatch food.",
+    stats = {"HP": 55, "Attack": 70, "Defense": 55, "Special Attack": 40, "Special Defense": 55, "Speed": 85},
+    abilities = ["Run Away", "Pickup", "Skill Link"],
+    height = 0.8,
+    weight = 11.5
+)
+
+Sunkern = Pokemon(
+    ID = 191,
+    name = "Sunkern",
+    types = ["Grass"],
+    description = "Very weak. It survives by drinking morning dew.",
+    stats = {"HP": 30, "Attack": 30, "Defense": 30, "Special Attack": 30, "Special Defense": 30, "Speed": 30},
+    abilities = ["Chlorophyll", "Solar Power", "Early Bird"],
+    height = 0.3,
+    weight = 1.8,
+    evolutions = {"next": "Sunflora", "method": "Use Sun Stone"}
+)
+
+Sunflora = Pokemon(
+    ID = 192,
+    name = "Sunflora",
+    types = ["Grass"],
+    description = "Turns toward the sun to absorb solar energy.",
+    stats = {"HP": 75, "Attack": 75, "Defense": 55, "Special Attack": 105, "Special Defense": 85, "Speed": 30},
+    abilities = ["Chlorophyll", "Solar Power", "Early Bird"],
+    height = 0.8,
+    weight = 8.5
+)
+
+Yanma = Pokemon(
+    ID = 193,
+    name = "Yanma",
+    types = ["Bug", "Flying"],
+    description = "Can see 360 degrees without moving its head.",
+    stats = {"HP": 65, "Attack": 65, "Defense": 45, "Special Attack": 75, "Special Defense": 45, "Speed": 95},
+    abilities = ["Speed Boost", "Compound Eyes", "Frisk"],
+    height = 1.2,
+    weight = 38.0
+)
+
+Wooper = Pokemon(
+    ID = 194,
+    name = "Wooper",
+    types = ["Water", "Ground"],
+    description = "Lives in cold water. Its body is always slimy.",
+    stats = {"HP": 55, "Attack": 45, "Defense": 45, "Special Attack": 25, "Special Defense": 25, "Speed": 15},
+    abilities = ["Damp", "Water Absorb", "Unaware"],
+    height = 0.4,
+    weight = 8.5,
+    evolutions = {"next": "Quagsire", "method": "Level 20"}
+)
+
+Quagsire = Pokemon(
+    ID = 195,
+    name = "Quagsire",
+    types = ["Water", "Ground"],
+    description = "Carefree and relaxed. Often bumps into boats while swimming.",
+    stats = {"HP": 95, "Attack": 85, "Defense": 85, "Special Attack": 65, "Special Defense": 65, "Speed": 35},
+    abilities = ["Damp", "Water Absorb", "Unaware"],
+    height = 1.4,
+    weight = 75.0
+)
+
+Espeon = Pokemon(
+    ID = 196,
+    name = "Espeon",
+    types = ["Psychic"],
+    description = "Uses psychic power to predict the future and protect its trainer.",
+    stats = {"HP": 65, "Attack": 65, "Defense": 60, "Special Attack": 130, "Special Defense": 95, "Speed": 110},
+    abilities = ["Synchronize", "Magic Bounce"],
+    height = 0.9,
+    weight = 26.5
+)
+
+Weepinbell.printSummary()
+
+# Get kit, set it up, set VNC up, connect it to VNC, set up QT & connect it
