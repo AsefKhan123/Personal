@@ -1,3 +1,5 @@
+import random
+
 # Where each Pokemon will be stored
 pokedex = {}
 
@@ -534,14 +536,15 @@ Zubat = Pokemon(
 )
 
 Golbat = Pokemon(
-    ID = 41,
+    ID = 42,
     name = "Golbat",
     types = ["Poison", "Flying"],
-    description = "Once it strikes, it will not stop draining energy from the victim.",
+    description = "Flies silently through the night skies.",
     stats = {"HP": 75, "Attack": 80, "Defense": 70, "Special Attack": 65, "Special Defense": 75, "Speed": 90},
     abilities = ["Inner Focus", "Infiltrator"],
     height = 1.6,
-    weight = 55.0
+    weight = 55.0,
+    evolutions = {"next": "Crobat", "method": "High friendship"}
 )
 
 Oddish = Pokemon(
@@ -1422,7 +1425,7 @@ Seadra = Pokemon(
     abilities = ["Poison Point", "Sniper", "Damp"],
     height = 1.2,
     weight = 25.0,
-    evolutions = {"next": "Kingdra", "method": "trading while it's holding a Dragon Scale."}
+    evolutions = {"next": "Kingdra", "method": "Trade while holding a Dragon Scale."}
 )
 
 Goldeen = Pokemon(
@@ -1559,15 +1562,7 @@ Eevee = Pokemon(
     abilities = ["Run Away", "Adaptability", "Anticipation"],
     height = 0.3,
     weight = 6.5,
-    evolutions = {
-        "Vaporeon": "Water Stone",
-        "Jolteon": "Thunder Stone",
-        "Flareon": "Fire Stone",
-        "Espeon": "Happiness at Day",
-        "Umbreon": "Happiness at Night",
-        "Leafeon": "Leaf Stone",
-        "Glaceon": "Ice Stone",
-        "Sylveon": "Happiness & Fairy Move"
+    evolutions = {"Vaporeon": "Water Stone", "Jolteon": "Thunder Stone", "Flareon": "Fire Stone", "Espeon": "Happiness at Day", "Umbreon": "Happiness at Night", "Leafeon": "Leaf Stone", "Glaceon": "Ice Stone", "Sylveon": "Happiness & Fairy Move"
     }
 )
 
@@ -2251,11 +2246,12 @@ Yanma = Pokemon(
     ID = 193,
     name = "Yanma",
     types = ["Bug", "Flying"],
-    description = "Can see 360 degrees without moving its head.",
+    description = "Its eyes can see 360 degrees without moving its head.",
     stats = {"HP": 65, "Attack": 65, "Defense": 45, "Special Attack": 75, "Special Defense": 45, "Speed": 95},
     abilities = ["Speed Boost", "Compound Eyes", "Frisk"],
     height = 1.2,
-    weight = 38.0
+    weight = 38.0,
+    evolutions = {"next": "Yanmega", "method": "Level up knowing Ancient Power"}
 )
 
 Wooper = Pokemon(
@@ -2292,6 +2288,319 @@ Espeon = Pokemon(
     weight = 26.5
 )
 
-Weepinbell.printSummary()
+Murkrow = Pokemon(
+    ID = 198,
+    name = "Murkrow",
+    types = ["Dark", "Flying"],
+    description = "Flies at night. Mischievous and loves shiny objects.",
+    stats = {"HP": 60, "Attack": 85, "Defense": 42, "Special Attack": 85, "Special Defense": 42, "Speed": 91},
+    abilities = ["Insomnia", "Super Luck", "Prankster"],
+    height = 0.5,
+    weight = 2.1,
+    evolutions = {"next": "Honchkrow", "method": "Dusk Stone"}
+)
 
+Slowking = Pokemon(
+    ID = 199,
+    name = "Slowking",
+    types = ["Water", "Psychic"],
+    description = "Wears a Shellder on its head. The Shellder releases chemicals that make it smarter.",
+    stats = {"HP": 95, "Attack": 75, "Defense": 80, "Special Attack": 100, "Special Defense": 110, "Speed": 30},
+    abilities = ["Oblivious", "Own Tempo", "Regenerator"],
+    height = 2.0,
+    weight = 79.5,
+    evolutions = None
+)
+
+Misdreavous = Pokemon(
+    ID = 200,
+    name = "Misdreavous",
+    types = ["Ghost"],
+    description = "Makes eerie cries to frighten people. Loves to appear suddenly and scare.",
+    stats = {"HP": 60, "Attack": 60, "Defense": 60, "Special Attack": 85, "Special Defense": 85, "Speed": 85},
+    abilities = ["Levitate"],
+    height = 0.7,
+    weight = 1.0,
+    evolutions = {"next": "Mismagius", "method": "Dusk Stone"}
+)
+
+Unown = Pokemon(
+    ID = 201,
+    name = "Unown",
+    types = ["Psychic"],
+    description = "Shapes of letters. Only known to use Hidden Power as its attack.",
+    stats = {"HP": 48, "Attack": 72, "Defense": 48, "Special Attack": 72, "Special Defense": 48, "Speed": 48},
+    abilities = ["Levitate"],
+    height = 0.5,
+    weight = 5.0,
+    evolutions = None
+)
+
+Wobbuffet = Pokemon(
+    ID = 202,
+    name = "Wobbuffet",
+    types = ["Psychic"],
+    description = "Always stands still. Counters attacks with incredible precision.",
+    stats = {"HP": 190, "Attack": 33, "Defense": 58, "Special Attack": 33, "Special Defense": 58, "Speed": 33},
+    abilities = ["Shadow Tag", "Telepathy"],
+    height = 1.3,
+    weight = 28.5,
+    evolutions = None
+)
+
+Girafarig = Pokemon(
+    ID = 203,
+    name = "Girafarig",
+    types = ["Normal", "Psychic"],
+    description = "Rear head is capable of independent thought and attacks.",
+    stats = {"HP": 70, "Attack": 80, "Defense": 65, "Special Attack": 90, "Special Defense": 65, "Speed": 85},
+    abilities = ["Inner Focus", "Early Bird", "Sap Sipper"],
+    height = 1.5,
+    weight = 41.5,
+    evolutions = None
+)
+
+Pineco = Pokemon(
+    ID = 204,
+    name = "Pineco",
+    types = ["Bug"],
+    description = "Explodes to protect itself from predators.",
+    stats = {"HP": 50, "Attack": 65, "Defense": 90, "Special Attack": 35, "Special Defense": 35, "Speed": 15},
+    abilities = ["Sturdy", "Overcoat"],
+    height = 0.6,
+    weight = 7.2,
+    evolutions = {"next": "Forretress", "method": "Level 31"}
+)
+
+Forretress = Pokemon(
+    ID = 205,
+    name = "Forretress",
+    types = ["Bug", "Steel"],
+    description = "Hard shell protects it from any attack. Rolls to attack foes.",
+    stats = {"HP": 75, "Attack": 90, "Defense": 140, "Special Attack": 60, "Special Defense": 60, "Speed": 40},
+    abilities = ["Sturdy", "Overcoat"],
+    height = 1.2,
+    weight = 125.8,
+)
+
+Dunsparce = Pokemon(
+    ID = 206,
+    name = "Dunsparce",
+    types = ["Normal"],
+    description = "Burrows into the ground and lives in holes. Rarely seen by humans.",
+    stats = {"HP": 100, "Attack": 70, "Defense": 70, "Special Attack": 65, "Special Defense": 65, "Speed": 45},
+    abilities = ["Serene Grace", "Run Away", "Rattled"],
+    height = 1.5,
+    weight = 14.0,
+)
+
+Gligar = Pokemon(
+    ID = 207,
+    name = "Gligar",
+    types = ["Ground", "Flying"],
+    description = "It glides as if sliding. It startles foes by clamping onto their faces.",
+    stats = {"HP": 65, "Attack": 75, "Defense": 105, "Special Attack": 35, "Special Defense": 65, "Speed": 85},
+    abilities = ["Hyper Cutter", "Sand Veil", "Immunity"],
+    height = 1.1,
+    weight = 64.8,
+    evolutions = {"next": "Gliscor", "method": "Level up at night holding Razor Fang"}
+)
+
+Snubbull = Pokemon(
+    ID = 209,
+    name = "Snubbull",
+    types = ["Fairy"],
+    description = "Cute but vicious. Bites anyone who provokes it.",
+    stats = {"HP": 60, "Attack": 80, "Defense": 50, "Special Attack": 40, "Special Defense": 40, "Speed": 30},
+    abilities = ["Intimidate", "Run Away", "Rattled"],
+    height = 0.6,
+    weight = 7.8,
+    evolutions = {"next": "Granbull", "method": "Level 23"}
+)
+
+Granbull = Pokemon(
+    ID = 210,
+    name = "Granbull",
+    types = ["Fairy"],
+    description = "Intimidates with its huge fangs. Packs a heavy bite.",
+    stats = {"HP": 90, "Attack": 120, "Defense": 75, "Special Attack": 60, "Special Defense": 60, "Speed": 45},
+    abilities = ["Intimidate", "Quick Feet", "Rattled"],
+    height = 1.4,
+    weight = 48.7,
+    evolutions = None
+)
+
+Qwilfish = Pokemon(
+    ID = 211,
+    name = "Qwilfish",
+    types = ["Water", "Poison"],
+    description = "Inflates its body by swallowing water. Poisonous spikes cover its body.",
+    stats = {"HP": 65, "Attack": 95, "Defense": 85, "Special Attack": 55, "Special Defense": 55, "Speed": 85},
+    abilities = ["Poison Point", "Inflate", "Swift Swim"],
+    height = 0.5,
+    weight = 3.9
+)
+
+Scizor = Pokemon(
+    ID = 212,
+    name = "Scizor",
+    types = ["Bug", "Steel"],
+    description = "Steel-hard pincers crush prey easily. Evolves from Scyther with Metal Coat trade.",
+    stats = {"HP": 70, "Attack": 130, "Defense": 100, "Special Attack": 55, "Special Defense": 80, "Speed": 65},
+    abilities = ["Swarm", "Technician", "Light Metal"],
+    height = 1.8,
+    weight = 118.0
+)
+
+Shuckle = Pokemon(
+    ID = 213,
+    name = "Shuckle",
+    types = ["Bug", "Rock"],
+    description = "Stores berries in its shell. The juices turn into a delicious beverage over time.",
+    stats = {"HP": 20, "Attack": 10, "Defense": 230, "Special Attack": 10, "Special Defense": 230, "Speed": 5},
+    abilities = ["Sturdy", "Gluttony", "Contrary"],
+    height = 0.6,
+    weight = 20.5
+)
+
+Heracross = Pokemon(
+    ID = 214,
+    name = "Heracross",
+    types = ["Bug", "Fighting"],
+    description = "Uses its horn to throw opponents. Powerful and headstrong.",
+    stats = {"HP": 80, "Attack": 125, "Defense": 75, "Special Attack": 40, "Special Defense": 95, "Speed": 85},
+    abilities = ["Swarm", "Guts", "Moxie"],
+    height = 1.5,
+    weight = 54.0
+)
+
+Sneasel = Pokemon(
+    ID = 215,
+    name = "Sneasel",
+    types = ["Dark", "Ice"],
+    description = "Cunning and quick. Slashes with sharp claws to hunt prey.",
+    stats = {"HP": 55, "Attack": 95, "Defense": 55, "Special Attack": 35, "Special Defense": 75, "Speed": 115},
+    abilities = ["Inner Focus", "Keen Eye", "Pickpocket"],
+    height = 0.9,
+    weight = 28.0,
+    evolutions = {"next": "Weavile", "method": "Level up at night holding Razor Claw"}
+)
+
+Teddiursa = Pokemon(
+    ID = 216,
+    name = "Teddiursa",
+    types = ["Normal"],
+    description = "Loves honey. Bears small, agile, and playful.",
+    stats = {"HP": 60, "Attack": 80, "Defense": 50, "Special Attack": 50, "Special Defense": 50, "Speed": 40},
+    abilities = ["Pickup", "Quick Feet", "Honey Gather"],
+    height = 0.6,
+    weight = 8.8,
+    evolutions = {"next": "Ursaring", "method": "Level 30"}
+)
+
+Ursaring = Pokemon(
+    ID = 217,
+    name = "Ursaring",
+    types = ["Normal"],
+    description = "Strong and fearless. Powerful claws shred prey easily.",
+    stats = {"HP": 90, "Attack": 130, "Defense": 75, "Special Attack": 75, "Special Defense": 75, "Speed": 55},
+    abilities = ["Guts", "Quick Feet", "Unnerve"],
+    height = 1.8,
+    weight = 125.8
+)
+
+Slugma = Pokemon(
+    ID = 218,
+    name = "Slugma",
+    types = ["Fire"],
+    description = "Body made of magma. Loses heat quickly outside of lava.",
+    stats = {"HP": 40, "Attack": 40, "Defense": 40, "Special Attack": 70, "Special Defense": 40, "Speed": 20},
+    abilities = ["Magma Armor", "Flame Body"],
+    height = 0.7,
+    weight = 35.0,
+    evolutions = {"next": "Magcargo", "method": "Level 38"}
+)
+
+Magcargo = Pokemon(
+    ID = 219,
+    name = "Magcargo",
+    types = ["Fire", "Rock"],
+    description = "Hard shell protects it. Body temperature is extremely high.",
+    stats = {"HP": 60, "Attack": 50, "Defense": 120, "Special Attack": 90, "Special Defense": 80, "Speed": 30},
+    abilities = ["Magma Armor", "Flame Body"],
+    height = 0.8,
+    weight = 55.0
+)
+
+Swinub = Pokemon(
+    ID = 220,
+    name = "Swinub",
+    types = ["Ice", "Ground"],
+    description = "Small and furry. Roots around in the dirt for food.",
+    stats = {"HP": 50, "Attack": 50, "Defense": 40, "Special Attack": 30, "Special Defense": 30, "Speed": 50},
+    abilities = ["Oblivious", "Snow Cloak", "Thick Fat"],
+    height = 0.4,
+    weight = 6.5,
+    evolutions = {"next": "Piloswine", "method": "Level 33"}
+)
+
+Piloswine = Pokemon(
+    ID = 221,
+    name = "Piloswine",
+    types = ["Ice", "Ground"],
+    description = "Covered in thick fur.",
+    stats = {"HP": 100, "Attack": 100, "Defense": 80, "Special Attack": 60, "Special Defense": 60, "Speed": 50},
+    abilities = ["Oblivious", "Snow Cloak", "Thick Fat"],
+    height = 1.1,
+    weight = 55.8,
+    evolutions = {"next": "Mamoswine", "method": "Level up knowing Ancient Power"}
+)
+
+Corsola = Pokemon(
+    ID = 222,
+    name = "Corsola",
+    types = ["Water", "Rock"],
+    description = "Branches can regrow if broken. Lives in shallow seas.",
+    stats = {"HP": 65, "Attack": 55, "Defense": 95, "Special Attack": 65, "Special Defense": 95, "Speed": 35},
+    abilities = ["Hustle", "Natural Cure", "Regenerator"],
+    height = 0.6,
+    weight = 5.0
+)
+
+Remoraid = Pokemon(
+    ID = 223,
+    name = "Remoraid",
+    types = ["Water"],
+    description = "Shoots water bullets to catch prey. Agile swimmer.",
+    stats = {"HP": 35, "Attack": 65, "Defense": 35, "Special Attack": 65, "Special Defense": 35, "Speed": 65},
+    abilities = ["Hustle", "Sniper", "Moody"],
+    height = 0.6,
+    weight = 12.0,
+    evolutions = {"next": "Octillery", "method": "Level 25"}
+)
+
+Octillery = Pokemon(
+    ID = 224,
+    name = "Octillery",
+    types = ["Water"],
+    description = "Shoots ink to escape enemies. Can expand and contract its body.",
+    stats = {"HP": 75, "Attack": 105, "Defense": 75, "Special Attack": 105, "Special Defense": 75, "Speed": 45},
+    abilities = ["Suction Cups", "Sniper", "Moody"],
+    height = 0.9,
+    weight = 28.5
+)
+
+Delibird = Pokemon(
+    ID = 225,
+    name = "Delibird",
+    types = ["Ice", "Flying"],
+    description = "Carries food in its sack. Often shares it with friends.",
+    stats = {"HP": 45, "Attack": 55, "Defense": 45, "Special Attack": 65, "Special Defense": 45, "Speed": 75},
+    abilities = ["Vital Spirit", "Hustle", "Insomnia"],
+    height = 0.9,
+    weight = 16.0
+)
+
+
+pokedex[random.randint(1, len(pokedex))].printSummary()
 # Get kit, set it up, set VNC up, connect it to VNC, set up QT & connect it
