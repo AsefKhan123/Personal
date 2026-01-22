@@ -1665,4 +1665,13 @@ blast
 eight
 manic
 quark
-trail
+trial
+gumbo
+avoid
+chasm
+racer
+fiery
+sumac
+waxen
+sully
+cubic

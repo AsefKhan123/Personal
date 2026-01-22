@@ -1,0 +1,2 @@
+def checkPalindromality(string):
+    pass

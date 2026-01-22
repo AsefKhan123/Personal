@@ -35,7 +35,7 @@ def convertTemperature():
         else:
             break
 
-    # Performs one of the six possible conversions
+    # Performs one of the possible conversions
     if currentScale == "Celsius" and targetScale == "Fahrenheit":
         C = temperature
         F = (C * 1.8) + 32
