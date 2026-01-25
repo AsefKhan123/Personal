@@ -56,7 +56,7 @@ while True:
             movement.dungeon_maze[player_row] = row[:player_col] + "." + row[player_col+1:]
     
     # Player movement
-    direction = input("Which direction do you go? Up, down, left or right? ")
+    direction = input("Which direction do you go? Up, down, left or right? ").lower()
     print()
     player_row, player_col = movement.move(player_row, player_col, direction)
 
