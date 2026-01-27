@@ -16,16 +16,15 @@ def doorGame():
 
 # Password game
 def passwordGame():
-	# Possible passwords
-	possible_password = ["raspberry", "grape", "lime", "mango", "cherry", "watermelon", "coconut", "dragonfruit", "peach", "banana", "papaya", "pineapple"]
+	possiblePasswords = ["raspberry", "grape", "lime", "mango", "cherry", "watermelon", "coconut", "dragonfruit", "peach", "banana", "papaya", "pineapple"]
 
 	# Randomly selects a password
-	password = randomizer.choice(possible_password)
+	password = randomizer.choice(possiblePasswords)
 
 	print("Please pick a password from the following options.")
 
 	# Print each possible password
-	for fruit in possible_password:
+	for fruit in possiblePasswords:
 		print("- " + fruit.capitalize())
 
 	# Prompts the user to provide a guess to the password
@@ -41,7 +40,6 @@ def passwordGame():
 
 # Math game
 def mathGame():
-	# Prints the story
 	print("You see a screen with blanks on it. The voice tells you that a random math puzzle will appear on the screen, and it instructs you to solve the puzzle once it appears.")
 
 	# Generates three random numbers and an operation
@@ -77,6 +75,7 @@ def mathGame():
 
 # Number guessing game
 def numberGame():
+	print("The voice instructs you to guess a number between 1 and 100.")
 	target = randomizer.randint(1, 100)
 	try:
 		guess = int(input("Guess here: "))
@@ -108,6 +107,7 @@ def numberGame():
 
 # Rock, paper, scissors
 def rockPaperScissors():
+	print("The voice invites you to play Rock, Paper, Scissors")
 	list = ["rock", "paper", "scissors"]
 	
 	# Randomly picks a choice
@@ -149,6 +149,7 @@ def rockPaperScissors():
 		return "Invalid choice. Computer auto-wins"
 	return True
 
+# Code guessing game
 def codeGame():
 
 	# How the code is generated

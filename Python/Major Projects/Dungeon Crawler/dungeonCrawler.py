@@ -7,22 +7,25 @@ import movement
 # Imports the screen clearer
 import os as OS
 
+# Imports the sleep function as pause
+from time import sleep as pause
+
 # Story
 print("You wake up in a dark cavern and see a maze. A mysterious but calm voice tells you to escape the maze to save your life.")
 
-player_row = 0
-player_col = 0
+playerRow = 0
+playerCol = 0
 
 collectedKeys = 0
 requiredKeys = minigame.totalPuzzles
 
-print(f"You sense {requiredKeys} mysterious trials hidden in the maze...")
+print(f"The voice tells you that you need to beat {requiredKeys} mysterious trials hidden in the maze and get their keys.")
 
 while True:
-    current_tile = movement.dungeon_maze[player_row][player_col]
+    currentTile = movement.dungeonMaze[playerRow][playerCol]
 
     # Exit logic 
-    if current_tile == "e":
+    if currentTile == "e":
         if collectedKeys == requiredKeys:
             print("The voice congratulates you on beating the dungeon and allows you to leave.")
             break
@@ -35,7 +38,7 @@ while True:
                 print(f"The exit is sealed. The voice informs you that you still need {requiredKeys - collectedKeys} keys.")
 
     # Puzzle trigger
-    if current_tile == "!":
+    if currentTile == "!":
         OS.system("clear")
         print("You triggered a mysterious puzzle!")
 
@@ -50,17 +53,20 @@ while True:
                 # Remove puzzle only after success
                 minigame.puzzles.remove(puzzle)
                 print(f"You earned a key! ({collectedKeys}/{requiredKeys})")
+
+                pause(1)
+                OS.system("clear")
             
             # Clear the ! tile after puzzle solved
-            row = movement.dungeon_maze[player_row]
-            movement.dungeon_maze[player_row] = row[:player_col] + "." + row[player_col+1:]
+            row = movement.dungeonMaze[playerRow]
+            movement.dungeonMaze[playerRow] = row[:playerCol] + "." + row[playerCol + 1:]
     
     # Player movement
     direction = input("Which direction do you go? Up, down, left or right? ").lower()
     print()
-    player_row, player_col = movement.move(player_row, player_col, direction)
+    playerRow, playerCol = movement.move(playerRow, playerCol, direction)
 
     # Prints the new location
     OS.system("clear")
-    print(f"New row: {player_row}.")
-    print(f"New column: {player_col}.")
+    print(f"New row: {playerRow}.")
+    print(f"New column: {playerCol}.")
