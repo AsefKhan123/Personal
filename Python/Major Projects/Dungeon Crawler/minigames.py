@@ -33,6 +33,8 @@ def passwordGame():
 	# Checks if the guess is correct
 	while guess.lower() != password:
 		screen.system("clear")
+		for fruit in possiblePasswords:
+			print("- " + fruit.capitalize())
 		guess = input("Guess again: ")
 
 	print("You guessed the right password!")
@@ -120,29 +122,29 @@ def rockPaperScissors():
 	# If the user picked rock
 	if user == "rock":
 		if computer == "rock":
-			return "Draw"
+			print("Draw")
 		elif computer == "paper":
-			return "Lose"
+			print("Lose")
 		elif computer == "scissors":
-			return "Win"
+			print("Win")
 	
 	# If the user picked paper
 	elif user == "paper":
 		if computer == "rock":
-			return "Win"
+			print("Win")
 		elif computer == "paper":
-			return "Draw"
+			print("Draw")
 		elif computer == "scissors":
-			return "Lose"
+			print("Lose")
 	
 	# If the user picked scissors
 	elif user == "scissors":
 		if computer == "rock":
-			return "Lose"
+			print("Lose")
 		elif computer == "paper":
-			return "Win"
+			print("Win")
 		elif computer == "scissors":
-			return "Draw"
+			print("Draw")
 	
 	# If the user's choice was invalid
 	else:
@@ -172,7 +174,7 @@ def codeGame():
 
 		# Input validation
 		while not (len(guess) == 4 and guess.isdigit() and len(set(guess)) == 4):
-			print("Invalid guess. Enter 4 unique digits.")
+			print("Invalid guess. Enter 4 unique numbers.")
 			guess = input(f"Attempt {turn}: ")
 
 		# Count bulls

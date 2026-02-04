@@ -12,12 +12,16 @@ dungeonMaze = [
 def check(newRow, newColumn):
     if dungeonMaze[newRow - 1][newColumn] == "x":
         print("There is a wall above you.")
+        return newRow, newColumn
     elif dungeonMaze[newRow + 1][newColumn] == "x":
         print("There is a wall under you.")
+        return newRow, newColumn
     elif dungeonMaze[newRow][newColumn - 1] == "x":
         print("There is a wall to the left of you.")
+        return newRow, newColumn
     elif dungeonMaze[newRow][newColumn + 1] == "x":
         print("There is a wall to the right of you.")
+        return newRow, newColumn
 
 # How will the player move?
 def move(playerRow, playerCol, direction):
