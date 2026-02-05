@@ -10,6 +10,6 @@ def longestWord(sentence):
         if len(word) > len(longestWord):
             longestWord = word
     
-    print(longestWord)
+    print(f"The longest word in this sentence is '{longestWord}'.")
 
 longestWord("The quick brown fox jumped over the lazy dog. ")

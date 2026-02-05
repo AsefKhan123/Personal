@@ -48,7 +48,7 @@ def mathGame():
 	a = randomizer.randint(2, 12)
 	b = randomizer.randint(2, 12)
 	c = randomizer.randint(2, 12)
-	op = randomizer.choice(["+", "-", "*"])
+	operation = randomizer.choice(["+", "-", "*"])
 	ans = 0
 	
 	# Ensures negative numbers cannot appear
@@ -56,20 +56,20 @@ def mathGame():
 		a = randomizer.randint(2, 12)
 
 	# Solves the puzzle depending on the random operator
-	if op == "+":
+	if operation == "+":
 		ans = (a + b) * c
-	elif op == "-":
+	elif operation == "-":
 		ans = (a - b) * c
 	else:
 		ans = (a * b) * c
 	
 	# Presents the puzzle
-	guess = input(f"Solve: ({a} {op} {b}) * {c} = ").strip()
+	guess = input(f"Solve: ({a} {operation} {b}) * {c} = ").strip()
 
 	# Checks if the guess is correct
 	while int(guess) != ans:
 		screen.system("clear")
-		guess = input(f"Solve: ({a} {op} {b}) * {c} = ").strip()
+		guess = input(f"Solve: ({a} {operation} {b}) * {c} = ").strip()
 
 	print("You got it right. The voice allows you to move on and continue exploring the maze.")
 	screen.system("clear")
@@ -79,6 +79,8 @@ def mathGame():
 def numberGame():
 	print("The voice instructs you to guess a number between 1 and 100.")
 	target = randomizer.randint(1, 100)
+	
+	# Validates the first guess
 	try:
 		guess = int(input("Guess here: "))
 	except ValueError:
@@ -116,39 +118,47 @@ def rockPaperScissors():
 	computer = randomizer.choice(list)
 	
 	# Asks the user's choice
-	user = input("What move do you play? ")
-	user = user.lower()
+	user = input("What move do you play? ").lower()
 
 	# If the user picked rock
 	if user == "rock":
 		if computer == "rock":
 			print("Draw")
+			return False
 		elif computer == "paper":
 			print("Lose")
+			return False
 		elif computer == "scissors":
 			print("Win")
+			return True
 	
 	# If the user picked paper
 	elif user == "paper":
 		if computer == "rock":
 			print("Win")
+			return True
 		elif computer == "paper":
 			print("Draw")
+			return False
 		elif computer == "scissors":
 			print("Lose")
+			return False
 	
 	# If the user picked scissors
 	elif user == "scissors":
 		if computer == "rock":
 			print("Lose")
+			return False
 		elif computer == "paper":
 			print("Win")
+			return True
 		elif computer == "scissors":
 			print("Draw")
+			return False
 	
 	# If the user's choice was invalid
 	else:
-		return "Invalid choice. Computer auto-wins"
+		return "Invalid choice. Computer auto-wins", False
 	return True
 
 # Code guessing game

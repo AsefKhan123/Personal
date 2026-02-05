@@ -16,11 +16,12 @@ def splitBill():
         else:
             break
     
-    # Calculating the tip bill and the even split among the group
-    newBill = bill * (1 + (tipPercent / 100))
+    # Calculating the total tip, tip bill and the even split among the group
+    totalTip = bill * (tipPercent / 100)
+    newBill = bill + totalTip
     splitBill = newBill / people
 
-    print(f"Pre-tip bill: ${bill}")
+    print(f"Total tip: ${totalTip:.2f}")
     print(f"Post-tip bill: ${newBill:.2f}")
     print(f"Amount per person: ${splitBill:.2f}")
 
