@@ -1,26 +1,25 @@
+from re import sub as substitute
+
 def buildURLSlug():
 
     # Getting the string that will be converted
     phrase = str(input("Enter a string, and this function will convert it into a valid URL slug. ")).lower()
-    urlPhrase = ""
+    urlSlug = ""
 
     # The actual formatting of the string
     for character in phrase:
-        
-        # If the current character is a phrase, replace it with an underscore
-        if character.isspace():
-            urlPhrase = phrase.replace(character, "_")
+        if character.isalnum() or character.isspace():
+            urlSlug += character
 
-        # Removes all characters except alphanumeric characters and underscores
-        elif (not character.isalnum()) or character == "_":
-            urlPhrase = phrase.replace(character, "")
+    # Clearing all whitespace
+    urlSlug = substitute(r'\s+', '-', urlSlug)
 
     # Printing the string
-    if not urlPhrase:
+    if not urlSlug:
         print("There is no URL slug becuase you didn't enter a string to convert.")
     else:
-        print(f"The new URL-style phrase is: {urlPhrase}")
+        print(f"The new URL-style slug is: {urlSlug}")
     
-    return urlPhrase
+    return urlSlug
 
 buildURLSlug()

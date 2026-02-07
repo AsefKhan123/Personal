@@ -22,5 +22,6 @@ def acronymGenerator(text):
     
     # Prints the acronym out
     print(acronym)
+    return acronym
 
 acronymGenerator("Federal Bureau of Intelligence")
