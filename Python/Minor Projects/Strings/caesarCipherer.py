@@ -1,8 +1,7 @@
 def caesarCipher():
 
     # The alphabet in alphabetical order
-    lowerAlphabet = "abcdefghijklmnopqrstuvwxyz"
-    upperAlphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    alphabet = "abcdefghijklmnopqrstuvwxyz"
     
     # The resulting text
     newText = ""
@@ -12,20 +11,18 @@ def caesarCipher():
             method = str(input("What mode do you want to use? ")).lower().strip()
             text = str(input("What do you want to encrypt/decrypt? "))
             key = int(input("By how much do you want to shift the key? "))
-        
-            # If the user provided a negative key
-            if key < 0:
-                print("That key is impossible.")
-                #break
-
-            # If the user entered an invalid mode
-            elif method != "encrypt" or method != "decrypt":
-                print("You didn't choose encrypt or decrypt mode. ")
-                #break
-    
+          
         # If the key isn't an integer    
         except ValueError:
             print("Please enter valid inputs.")
+
+        # If the user provided a negative key
+        if key < 0:
+            print("That key is impossible.")
+
+        # If the user provided a key of 0
+        elif key == 0:
+            print("Encrypting or decrypting with a key of 0 is useless because the text is still the same.")
 
         else:
 
@@ -35,16 +32,16 @@ def caesarCipher():
                     
                     # If the character is uppercase
                     if character.isupper():
-                        oldIndex = upperAlphabet.find(character)
-                        newIndex = (oldIndex + key) % len(upperAlphabet)
-                        newLetter = upperAlphabet[newIndex]
+                        oldIndex = alphabet.find(character.lower())
+                        newIndex = (oldIndex + key) % len(alphabet)
+                        newLetter = alphabet[newIndex].upper()
                         newText += newLetter
 
                     # If the character is lowercase
                     elif character.islower():
-                        oldIndex = lowerAlphabet.find(character)
-                        newIndex = (oldIndex + key) % len(lowerAlphabet)
-                        newLetter = lowerAlphabet[newIndex]
+                        oldIndex = alphabet.find(character)
+                        newIndex = (oldIndex + key) % len(alphabet)
+                        newLetter = alphabet[newIndex].lower()
                         newText += newLetter
 
                     # If the character isn't alphabetic
@@ -60,24 +57,20 @@ def caesarCipher():
 
                     # If the character is uppercase
                     if character.isupper():
-                        oldIndex = upperAlphabet.find(character)
+                        oldIndex = alphabet.find(character.lower())
                         newIndex = oldIndex - key
-                        
-                        # If the new index is less than 0
-                        if newIndex < 0:
-                            newIndex = newIndex + len(upperAlphabet)
-                        newLetter = upperAlphabet[newIndex]
+
+                        # Adding the new character
+                        newLetter = alphabet[newIndex].upper()
                         newText += newLetter
 
                     # If the character is lowercase
                     elif character.islower():
-                        oldIndex = lowerAlphabet.find(character)
+                        oldIndex = alphabet.find(character)
                         newIndex = oldIndex - key
 
-                        # If the new index is less than 0
-                        if newIndex < 0:
-                            newIndex = newIndex + len(lowerAlphabet)
-                        newLetter = lowerAlphabet[newIndex]
+                        # Adding the new character
+                        newLetter = alphabet[newIndex].lower()
                         newText += newLetter
 
                     # If the character isn't alphabetic
@@ -86,5 +79,9 @@ def caesarCipher():
 
                 print(f"The decryption of the text '{text}' with the key of {key} is: {newText}.")
                 return newText
+            
+            # If the user entered an invalid mode
+            else:
+                print("You didn't choose encrypt or decrypt mode. ")
 
 caesarCipher()
