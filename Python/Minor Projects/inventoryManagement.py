@@ -119,18 +119,18 @@ def removeProduct():
         else:
             break
 
-    to_delete_index = -1
+    deletedIndex = -1
 
     # Searches for the PID
     for i, product in enumerate(inventory):
         if product["ID"] == id:
-            to_delete_index = i
+            deletedIndex = i
 
     # If the PID doesn't exist
-    if to_delete_index == -1:
+    if deletedIndex == -1:
         print("No product with the given ID exists in our inventory.")
     else:
-        removed_product = inventory.pop(to_delete_index)
+        removed_product = inventory.pop(deletedIndex)
         print(f"Product {removed_product['ID']} has been removed.")
 
     displayMenu()

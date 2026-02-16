@@ -25,63 +25,64 @@ def caesarCipher():
             print("Encrypting or decrypting with a key of 0 is useless because the text is still the same.")
 
         else:
+            break
 
-            # Encrypts the text
-            if method == "encrypt":
-                for character in text:
+        # Encrypts the text
+        if method == "encrypt":
+            for character in text:
                     
-                    # If the character is uppercase
-                    if character.isupper():
-                        oldIndex = alphabet.find(character.lower())
-                        newIndex = (oldIndex + key) % len(alphabet)
-                        newLetter = alphabet[newIndex].upper()
-                        newText += newLetter
+                # If the character is uppercase
+                if character.isupper():
+                    oldIndex = alphabet.find(character.lower())
+                    newIndex = (oldIndex + key) % len(alphabet)
+                    newLetter = alphabet[newIndex].upper()
+                    newText += newLetter
 
-                    # If the character is lowercase
-                    elif character.islower():
-                        oldIndex = alphabet.find(character)
-                        newIndex = (oldIndex + key) % len(alphabet)
-                        newLetter = alphabet[newIndex].lower()
-                        newText += newLetter
+                # If the character is lowercase
+                elif character.islower():
+                    oldIndex = alphabet.find(character)
+                    newIndex = (oldIndex + key) % len(alphabet)
+                    newLetter = alphabet[newIndex].lower()
+                    newText += newLetter
 
-                    # If the character isn't alphabetic
-                    else:
-                        newText += character
+                # If the character isn't alphabetic
+                else:
+                    newText += character
 
-                print(f"The encryption of '{text}' with the key of {key}: {newText}")
-                return newText
+            print(f"The encryption of '{text}' with the key of {key}: {newText}")
+            return newText
 
-            # Decrypts the text
-            elif method == "decrypt":
-                for character in text:
+        # Decrypts the text
+        elif method == "decrypt":
+            for character in text:
 
-                    # If the character is uppercase
-                    if character.isupper():
-                        oldIndex = alphabet.find(character.lower())
-                        newIndex = oldIndex - key
+                # If the character is uppercase
+                if character.isupper():
+                    oldIndex = alphabet.find(character.lower())
+                    newIndex = oldIndex - key
 
-                        # Adding the new character
-                        newLetter = alphabet[newIndex].upper()
-                        newText += newLetter
+                    # Adding the new character
+                    newLetter = alphabet[newIndex].upper()
+                    newText += newLetter
 
-                    # If the character is lowercase
-                    elif character.islower():
-                        oldIndex = alphabet.find(character)
-                        newIndex = oldIndex - key
+                # If the character is lowercase
+                elif character.islower():
+                    oldIndex = alphabet.find(character)
+                    newIndex = oldIndex - key
 
-                        # Adding the new character
-                        newLetter = alphabet[newIndex].lower()
-                        newText += newLetter
+                    # Adding the new character
+                    newLetter = alphabet[newIndex].lower()
+                    newText += newLetter
 
-                    # If the character isn't alphabetic
-                    else:
-                        newText += newLetter
+                # If the character isn't alphabetic
+                else:
+                    newText += newLetter
 
-                print(f"The decryption of the text '{text}' with the key of {key} is: {newText}.")
-                return newText
+            print(f"The decryption of the text '{text}' with the key of {key} is: {newText}.")
+            return newText
             
-            # If the user entered an invalid mode
-            else:
-                print("You didn't choose encrypt or decrypt mode. ")
+        # If the user entered an invalid mode
+        else:
+            print("You didn't choose encrypt or decrypt mode. ")
 
 caesarCipher()
