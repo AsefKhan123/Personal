@@ -7,12 +7,14 @@ def doorGame():
 	correct_door = randomizer.choice(['1', '2', '3'])
 	
 	# Checks if the user didn't guess the right door
-	while door != correct_door:
+	if door != correct_door:
 		door = input("The voice informs that you picked the wrong tunnel. Try again ")
+		return False
 			
 	# If the door is the correct one
-	print("You guessed the right tunnel, You can continue exploring the maze.")
-	return True
+	else:
+		print("You guessed the right tunnel, You can continue exploring the maze.")
+		return True
 
 # Password game
 def passwordGame():
@@ -31,14 +33,12 @@ def passwordGame():
 	guess = input("Guess: " )
 
 	# Checks if the guess is correct
-	while guess.lower() != password:
-		screen.system("clear")
-		for fruit in possiblePasswords:
-			print("- " + fruit.capitalize())
-		guess = input("Guess again: ")
-
-	print("You guessed the right password!")
-	return True
+	if guess.lower() == password:
+		print("You guessed the right password!")
+		return True
+	else:
+		print("You didn't guess the right password...")
+		return False
 
 # Math game
 def mathGame():
@@ -66,14 +66,14 @@ def mathGame():
 	# Presents the puzzle
 	guess = input(f"Solve: ({a} {operation} {b}) * {c} = ").strip()
 
-	# Checks if the guess is correct
-	while int(guess) != ans:
+	# Checks if the puzzle was correctly solved
+	if int(guess) == ans:
+		print("You got it right. The voice allows you to move on and continue exploring the maze.")
 		screen.system("clear")
-		guess = input(f"Solve: ({a} {operation} {b}) * {c} = ").strip()
-
-	print("You got it right. The voice allows you to move on and continue exploring the maze.")
-	screen.system("clear")
-	return True
+		return True
+	else:
+		print("The voice informs that the puzzle wasn't solved correctly...")
+		return False
 
 # Number guessing game
 def numberGame():
@@ -211,6 +211,7 @@ def codeGame():
 	
 	# If the player is out of attempts
 	print(f"Sorry, but you failed to guess the right code, which was {code}.")
+	return False
 
 puzzles = [
     doorGame,
@@ -230,3 +231,5 @@ def puzzlePicker():
 		return None
 	puzzle = randomizer.choice(puzzles)
 	return puzzle
+
+codeGame()

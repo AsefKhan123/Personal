@@ -47,8 +47,7 @@ def countPrimeNumbers():
     
     # Prints how many primes there are
     print(f"The {len(primes)} prime numbers between 2 and {limit} are:")
-    for i in range(0, len(primes)):
-        print(f"{i + 1}. {primes[i]}")
+    print(*primes, sep = ", ")
 
     return primes, len(primes)
 

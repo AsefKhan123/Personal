@@ -24,6 +24,7 @@ requiredKeys = minigame.totalPuzzles
 
 print(f"The voice tells you that you need to beat {requiredKeys} mysterious trials hidden in the maze and get their keys.")
 
+# Main game loop
 while True:
     currentTile = movement.dungeonMaze[playerRow][playerCol]
 
@@ -63,21 +64,10 @@ while True:
             row = movement.dungeonMaze[playerRow]
             movement.dungeonMaze[playerRow] = row[:playerCol] + "." + row[playerCol + 1:]
         
-        # If the puzzle wasn't beaten, put the player in a random location
+        # If the puzzle wasn't beaten
         else:
-            print("The voice inform you that you failed to beat the puzzle. It sends you to a random tile.")
+            print("The voice inform you that you failed to beat the puzzle.")
 
-            # The player will be placed in a random location
-            playerCol = randomNum(0, len(movement.dungeonMaze[0]))
-            playerRow = randomNum(0, len(movement.dungeonMaze))
-
-            while True:
-                if movement.dungeonMaze[playerRow][playerCol] == "x":
-                    playerCol = randomNum(0, len(movement.dungeonMaze))
-                    playerRow = randomNum(0, len(movement.dungeonMaze))
-                else:
-                    break
-    
     # Player movement
     direction = input("Which direction do you go? Up, down, left or right? ").lower()
     print()

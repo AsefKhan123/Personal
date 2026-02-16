@@ -6,6 +6,9 @@ def generateFibonnaci():
     times = 0
     tempNum = 0
 
+    # The array that holds the sequence
+    fibonnaciNums = []
+
     # Validating the input
     while True:
         try:
@@ -22,7 +25,11 @@ def generateFibonnaci():
         tempNum = lastNum
         lastNum = secondToLastNum
         secondToLastNum = tempNum + secondToLastNum
-        print(lastNum)
+        fibonnaciNums.append(lastNum)
         times += 1
+    
+    # Printing the array
+    print(*fibonnaciNums, sep = ", ")
+    return fibonnaciNums
 
 generateFibonnaci()
