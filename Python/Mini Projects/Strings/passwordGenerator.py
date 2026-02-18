@@ -1,0 +1,2 @@
+def generatePassword():
+    pass

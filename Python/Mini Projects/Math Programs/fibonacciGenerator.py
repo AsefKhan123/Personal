@@ -1,4 +1,4 @@
-def generateFibonnaci():
+def generateFibonacci():
     
     # Necessary constants, like the last two numbers and how high the sequence should go
     lastNum = 1
@@ -7,7 +7,7 @@ def generateFibonnaci():
     tempNum = 0
 
     # The array that holds the sequence
-    fibonnaciNums = []
+    fibonacciNums = []
 
     # Validating the input
     while True:
@@ -17,19 +17,24 @@ def generateFibonnaci():
         # If the user entered invalid inputs
         except ValueError:
             print("That isn't a valid limit. Please try again.")
+
+        # If the user entered a negative number
+        if limit <= 0:
+            print(f"The limit of {limit} is impossible. Please try again.")
+        
         else:
             break
     
     # Generating each number in the sequence up to the given limit
-    while times <= limit:
+    while times < limit:
         tempNum = lastNum
         lastNum = secondToLastNum
         secondToLastNum = tempNum + secondToLastNum
-        fibonnaciNums.append(lastNum)
+        fibonacciNums.append(lastNum)
         times += 1
     
     # Printing the array
-    print(*fibonnaciNums, sep = ", ")
-    return fibonnaciNums
+    print(*fibonacciNums, sep = ", ")
+    return fibonacciNums
 
-generateFibonnaci()
+generateFibonacci()

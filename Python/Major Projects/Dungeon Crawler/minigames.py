@@ -77,37 +77,30 @@ def mathGame():
 
 # Number guessing game
 def numberGame():
-	print("The voice instructs you to guess a number between 1 and 100.")
+	print("The voice instructs you to guess a number between 1 and 100 under 10 tries.")
+	attempts = 10
 	target = randomizer.randint(1, 100)
 	
-	# Validates the first guess
-	try:
-		guess = int(input("Guess here: "))
-	except ValueError:
-		print("Not a number. Guess again")
-		guess = int(input("Guess here: "))
+	# Main loop
+	for attempt in range(1, attempts + 1):
+		guess = input(f"Guess {attempt}: ")
+		
+		# Handling the guess
+		if not guess.isdigit():
+			print("Invalid guess. Guess again.")
+		elif guess > target:
+			print("Too high. Guess lower.")
+		elif guess < target:
+			print("Too low. Guess higher.")
 
-	# Run while the user hasn't guessed the target
-	while guess != target:
-		try:
-			# If the user guessed too high
-			if guess > target:
-				print("Too high. Guess lower.")
-				guess = int(input("Guess here: "))
-			
-			# If the user guessed too low
-			elif guess < target:
-				print("Too low. Guess higher.")
-				guess = int(input("Guess here: "))
+		# If the user guessed correctly
+		else:
+			print("The voice congratulates you on guessing the correct number!")
+			return True
 
-		# If the user didn't guess an integer
-		except ValueError:
-			print("You didn't guess a whole number.")
-			guess = int(input("Guess here: "))
-
-	# If the user guessed the right number
-	print("You guessed the right number!")
-	return True
+	# If the target wasn't guessed under 10 tries	
+	print("You failed to guess the correct code...")
+	return False
 
 # Rock, paper, scissors
 def rockPaperScissors():
@@ -158,8 +151,8 @@ def rockPaperScissors():
 	
 	# If the user's choice was invalid
 	else:
-		return "Invalid choice. Computer auto-wins", False
-	return True
+		print("Invalid choice. Computer auto-wins") 
+		return False
 
 # Code guessing game
 def codeGame():
@@ -232,4 +225,4 @@ def puzzlePicker():
 	puzzle = randomizer.choice(puzzles)
 	return puzzle
 
-codeGame()
+#codeGame()
