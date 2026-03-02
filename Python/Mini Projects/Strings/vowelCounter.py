@@ -6,7 +6,6 @@ def countVowels(string):
     # Vowel counter
     counter = 0
 
-    # Iterates through the string
     for letter in string:
 
         # If the current letter is a vowel, add 1 to the counter

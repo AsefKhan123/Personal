@@ -78,27 +78,27 @@ def mathGame():
 # Number guessing game
 def numberGame():
 	print("The voice instructs you to guess a number between 1 and 100 under 10 tries.")
-	attempts = 10
+	attempts = 5
 	target = randomizer.randint(1, 100)
 	
 	# Main loop
 	for attempt in range(1, attempts + 1):
-		guess = input(f"Guess {attempt}: ")
+		guess = int(input(f"Guess {attempt}: "))
 		
 		# Handling the guess
-		if not guess.isdigit():
-			print("Invalid guess. Guess again.")
-		elif guess > target:
+		if guess > target:
 			print("Too high. Guess lower.")
 		elif guess < target:
 			print("Too low. Guess higher.")
 
 		# If the user guessed correctly
 		else:
+			screen.system("clear")
 			print("The voice congratulates you on guessing the correct number!")
 			return True
 
-	# If the target wasn't guessed under 10 tries	
+	# If the target wasn't guessed under 10 tries
+	screen.system("clear")	
 	print("You failed to guess the correct code...")
 	return False
 
@@ -225,4 +225,4 @@ def puzzlePicker():
 	puzzle = randomizer.choice(puzzles)
 	return puzzle
 
-#codeGame()
+numberGame()

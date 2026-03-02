@@ -1,2 +1,2 @@
-def countUniqueWords():
+def countWords():
     pass
