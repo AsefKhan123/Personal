@@ -4,7 +4,7 @@ def splitBill():
     while True:
         try:
             bill = float(input("What is the pre-tip bill? "))
-            tipPercent = float(input("What is the tip percentage? (Enter as a regular number. The function will convert it to a percentage) "))
+            tipPercent = float(input("What is the tip percentage? (Enter as a regular number or decimal) "))
             people = int(input("How many people are there? "))
 
             if people == 1:

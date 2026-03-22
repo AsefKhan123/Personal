@@ -225,4 +225,3 @@ def puzzlePicker():
 	puzzle = randomizer.choice(puzzles)
 	return puzzle
 
-numberGame()

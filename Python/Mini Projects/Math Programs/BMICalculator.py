@@ -22,15 +22,16 @@ def calculateBMI():
     # Determines what category your BMI puts you in
     if BMI < 18.5:
         print(f"Your BMI of approximately {BMI:.1f} puts you in the Underweight category.")
-        return BMI
+
     elif 18.5 < BMI < 24.9:
         print(f"Your BMI of approximately {BMI:.1f} puts you in the Healthy category.")
-        return BMI
+
     elif 25 < BMI < 29.9:
         print(f"Your BMI of approximately {BMI:.1f} puts you in the Overweight category.")
-        return BMI
+
     else:
         print(f"Your BMI of approximately {BMI:.1f} puts you in the Obese category.")
-        return BMI
+    
+    return BMI
 
 calculateBMI()
