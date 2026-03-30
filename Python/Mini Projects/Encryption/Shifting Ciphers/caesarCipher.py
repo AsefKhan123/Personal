@@ -7,6 +7,7 @@ alphabet = "abcdefghijklmnopqrstuvwxyz"
 # Encrypter
 def encrypt(text, key):
 
+    # Makes the newText variable editable
     global newText
 
     for character in text:
@@ -34,6 +35,7 @@ def encrypt(text, key):
 # Decrypter
 def decrypt(text, key):
 
+    # Makes the newText variable editable
     global newText
     
     for character in text:
@@ -45,8 +47,7 @@ def decrypt(text, key):
 
             # Adding the new character
             newLetter = alphabet[newIndex]
-            newLetter = newLetter.upper()
-            newText += newLetter
+            newText += newLetter.upper()
 
         # If the character is lowercase
         elif character.islower():
@@ -55,48 +56,10 @@ def decrypt(text, key):
 
             # Adding the new character
             newLetter = alphabet[newIndex]
-            newLetter = newLetter.lower()
-            newText += newLetter
+            newText += newLetter.lower()
 
         # If the character isn't alphabetic
         else:
             newText += newLetter
 
     return newText
-
-while True:
-    try:
-        method = str(input("What mode do you want to use? ")).lower().strip()
-        text = str(input("What do you want to encrypt/decrypt? "))
-        key = int(input("By how much do you want to shift the key? "))
-          
-    # If the key isn't an integer    
-    except ValueError:
-        print("Please enter valid inputs.")
-
-    # If the user provided a negative key
-    if key < 0:
-        print("That key is impossible.")
-
-    # If the user provided a key of 0
-    elif key == 0:
-        print("Encrypting or decrypting with a key of 0 is useless because the text is still the same.")
-
-    else:
-        break
-
-# Encrypts the text
-if method == "encrypt":
-    newText = encrypt(text, key)
-    print(f"The encryption of '{text}' with the key of {key}: {newText}")
-
-
-# Decrypts the text
-elif method == "decrypt":
-    newText = decrypt(text, key)
-    print(f"The decryption of the text '{text}' with the key of {key} is: {newText}.")
-
-
-# If the user entered an invalid mode
-else:
-    print("You didn't choose encrypt or decrypt mode. ")
