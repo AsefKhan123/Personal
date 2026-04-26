@@ -1,10 +1,10 @@
-import math
+from math import sqrt as squareRoot
 
 # Checks whether a given number is prime or not
 def checkPrimality(num):
 
     # Searches for a number between 2 and the limit's square root that cleanly divides the limit 
-    for i in range(2, int(math.sqrt(num) + 1)):
+    for i in range(2, int(squareRoot(num) + 1)):
         if num % i == 0:
             return False
     

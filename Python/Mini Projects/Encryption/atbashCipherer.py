@@ -3,8 +3,8 @@ newText = ""
 
 # The alphabet
 alphabet = "abcdefghijklmnopqrstuvwxyz"
-reversedAlphabet = alphabet[::-1]
 
+# The cipher function
 def atbashCipher(text):
     
     # Makes the newText variable editable
@@ -12,12 +12,12 @@ def atbashCipher(text):
 
     for character in text:
         if character.isupper():
-            index = alphabet.find(character.lower())
+            index = alphabet.find(character.lower()) + 1
             newLetter = alphabet[-index].upper()
             newText += newLetter
 
         elif character.islower():
-            index = alphabet.find(character)
+            index = alphabet.find(character) + 1
             newLetter = alphabet[-index].lower()
             newText += newLetter
 
