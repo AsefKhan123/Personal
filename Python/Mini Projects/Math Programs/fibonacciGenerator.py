@@ -1,10 +1,7 @@
 def generateFibonacci():
     
     # Necessary constants, like the last two numbers and how high the sequence should go
-    lastNum = 1
-    secondToLastNum = 0
-    times = 0
-    tempNum = 0
+    lastNum, secondToLastNum, times, tempNum = 1, 0, 0, 0
 
     # The array that holds the sequence
     fibonacciNums = []

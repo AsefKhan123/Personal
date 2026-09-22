@@ -2,7 +2,7 @@ import sqlite3 as SQL, os as OS
 from time import sleep as pause
 
 # Establishes the connection
-connection = SQL.connect('accounts.db')
+connection = SQL.connect('./Python/Major Projects/Banking App/accounts.db')
 connector = connection.cursor()
 
 # Aliasing the required SQLite functions
@@ -16,7 +16,7 @@ getAll = connector.fetchall
 clear = lambda: OS.system('clear')
 
 # Query models
-ADD = "INSERT INTO accounts (name, balance) VALUES (?, ?) RETURNING id"
+CREATE = "INSERT INTO accounts (name, balance) VALUES (?, ?) RETURNING id"
 ID = "SELECT * FROM accounts WHERE (id = ?)"
 DELETE = "DELETE FROM accounts WHERE (id = ?)"
 DEPOSIT = "UPDATE accounts SET Balance = ? WHERE id = ?"
@@ -39,10 +39,11 @@ def create():
             break
     
     # Actual query
-    query(ADD, (name, balance))
+    query(CREATE, (name, balance))
     
     # Returns the ID
-    ID = getRow()[0]
+    row = getRow()
+    ID = row[0]
     print(f"The ID for your new account: {ID}")
     pause(5)
     save()
@@ -74,8 +75,9 @@ def delete():
     else:
         query(DELETE, (ID,))
         print("That account is now deleted.")
+        pause(1)
+        save()
     
-    save()
     clear()
     menu()
 
@@ -109,6 +111,8 @@ def deposit():
     else:
         newBalance = row[2] + deposit
         query(DEPOSIT, (newBalance, id))
+        print(f"Successfully deposited ${deposit:.2f} into Account #{id}")
+        pause(1)
     save()
     clear()
     menu()
@@ -141,19 +145,21 @@ def withdraw():
     # Checks if the withdrawal is possible
     if row is None:
         print("That row doesn't exist")
+        pause(1)
     else:
-        print(row)
         pause(1)
         balance = row[2]
     
         if withdrawal > balance:
-            print(f"You only have ${balance:.1f}.")
+            print(f"You only have ${balance:.2f}.")
         else:
             newBalance = balance - withdrawal
             query(WITHDRAW, (newBalance, id))
-        save()
-        clear()
-        menu()
+            print(f"Successfully withdrew ${withdrawal:.2f} from Account #{id}")
+            pause(1)
+    save()
+    clear()
+    menu()
 
 # Search for an account
 def search():
@@ -194,7 +200,6 @@ def search():
         print("No accounts match your search. Please try again.")
         pause(1)
         clear()
-        menu()
 
     # If rows exist
     else:
@@ -206,9 +211,9 @@ def search():
             print(f"Name: {row[1]}")
             print(f"Balance: ${row[2]:.2f}")
             print("------------------")
-    
         pause(10)
         clear()
+
     menu()
 
 # Welcome menu
